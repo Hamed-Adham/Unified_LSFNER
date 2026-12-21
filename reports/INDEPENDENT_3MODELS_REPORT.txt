@@ -1,0 +1,166 @@
+
+5) PARTIAL PREDICTIONS CLOSENESS TO EXACT MATCH (HOW CLOSE ARE THE NON-EXACT TOP-1s?)
+------------------------------------------------------------------------------------------------------------
+  A) Quality of each method's OWN Partial Top-1 predictions (excluding Exact=1.0):
+  Method             | #Part | MeanIoU | MedIoU | AvgCharDiff | IoU>=.8 |  .6-.8 |  .4-.6 |   <.4 | TooLong/Short/Shift
+  --------------------------------------------------------------------------------------------------------
+  Baseline (tau=.5)  |   174 |  0.4997 | 0.5238 |     13.8 ch |       6 |     57 |     61 |    50 |          63/108/  3
+  Pointwise MLP      |   247 |  0.4965 | 0.5200 |     13.6 ch |       8 |     77 |     84 |    78 |         102/138/  7
+  Pairwise MLP       |   262 |  0.5124 | 0.5279 |     12.9 ch |       9 |     89 |     94 |    70 |         122/134/  6
+  Listwise MLP       |   254 |  0.5141 | 0.5385 |     12.8 ch |       8 |     89 |     87 |    70 |         111/137/  6
+  (Note on MLP Partials: out of the partial Top-1s, already the closest possible in group (target=1):
+    Pointwise MLP   : 56/247 had NO exact candidate in group and picked the best partial)
+    Pairwise MLP    : 56/262 had NO exact candidate in group and picked the best partial)
+    Listwise MLP    : 58/254 had NO exact candidate in group and picked the best partial)
+
+  B) How much each model moved BASELINE'S 181 Partial spans closer to Exact (Baseline Mean IoU = 0.5122):
+  Method             |     Closer Total | -> Exact | Closer Partial | Same/Worse |   Mean IoU (Delta)
+  --------------------------------------------------------------------------------------------------------
+  Pointwise MLP      |  71/181 ( 39.2%) |        9 |             62 |   38/72    | 0.5306 (+0.0184)
+  Pairwise MLP       |  80/181 ( 44.2%) |       21 |             59 |   37/64    | 0.5693 (+0.0571)
+  Listwise MLP       |  84/181 ( 46.4%) |       24 |             60 |   36/61    | 0.5843 (+0.0721)
+============================================================================================================
+INDEPENDENT 3-MODEL + BASELINE DETAILED REPORT (80 TEST ABSTRACTS)
+Total GT Spans: 1273 | Covered Groups (thr=0.05): 1134 | Uncovered GT (missed by thr=0.05): 139
+
+5) PARTIAL PREDICTIONS CLOSENESS TO EXACT MATCH (HOW CLOSE ARE THE NON-EXACT TOP-1s?)
+------------------------------------------------------------------------------------------------------------
+  A) Quality of each method's OWN Partial Top-1 predictions (excluding Exact=1.0):
+  Method             | #Part | MeanIoU | MedIoU | AvgCharDiff | IoU>=.8 |  .6-.8 |  .4-.6 |   <.4 | TooLong/Short/Shift
+  --------------------------------------------------------------------------------------------------------
+  Baseline (tau=.5)  |   174 |  0.4997 | 0.5238 |     13.8 ch |       6 |     57 |     61 |    50 |          63/108/  3
+  Pointwise MLP      |   247 |  0.4965 | 0.5200 |     13.6 ch |       8 |     77 |     84 |    78 |         102/138/  7
+  Pairwise MLP       |   262 |  0.5124 | 0.5279 |     12.9 ch |       9 |     89 |     94 |    70 |         122/134/  6
+  Listwise MLP       |   254 |  0.5141 | 0.5385 |     12.8 ch |       8 |     89 |     87 |    70 |         111/137/  6
+  (Note on MLP Partials: out of the partial Top-1s, already the closest possible in group (target=1):
+    Pointwise MLP   : 56/247 had NO exact candidate in group and picked the best partial)
+    Pairwise MLP    : 56/262 had NO exact candidate in group and picked the best partial)
+    Listwise MLP    : 58/254 had NO exact candidate in group and picked the best partial)
+
+  B) How much each model moved BASELINE'S 181 Partial spans closer to Exact (Baseline Mean IoU = 0.5122):
+  Method             |     Closer Total | -> Exact | Closer Partial | Same/Worse |   Mean IoU (Delta)
+  --------------------------------------------------------------------------------------------------------
+  Pointwise MLP      |  71/181 ( 39.2%) |        9 |             62 |   38/72    | 0.5306 (+0.0184)
+  Pairwise MLP       |  80/181 ( 44.2%) |       21 |             59 |   37/64    | 0.5693 (+0.0571)
+  Listwise MLP       |  84/181 ( 46.4%) |       24 |             60 |   36/61    | 0.5843 (+0.0721)
+============================================================================================================
+
+1) EXACT GROUP SIZE DISTRIBUTION (TOTAL = 1,134 GROUPS)
+------------------------------------------------------------------------------------------------------------
+  size=1: 219 (19.3%) | size=2: 302 (26.6%) | size=3: 238 (21.0%) | size=4: 155 (13.7%)
+  size=5: 81 (7.1%) | size=6: 64 (5.6%) | size=7: 25 (2.2%) | size=8: 16 (1.4%)
+  size=9: 20 (1.8%) | size=10: 6 (0.5%) | size=11: 2 (0.2%) | size=12: 2 (0.2%)
+  size=13: 1 (0.1%) | size=14: 1 (0.1%) | size=15: 2 (0.2%)
+
+2) COMPLETE 4-WAY BREAKDOWN OF TOP-1 PREDICTIONS (BOUNDARY x LABEL)
+------------------------------------------------------------------------------------------------------------
+Method             | Total |    Exact+Lbl | Exact+BadLbl |     Part+Lbl |  Part+BadLbl | LabelMatch | ExactF1 | StrictF1
+------------------------------------------------------------------------------------------------------------
+Baseline (tau=.5)  |  1039 |  706 (67.9%) |   60 ( 5.8%) |  152 (14.6%) |   22 ( 2.1%) |     82.58% |  66.26% |   61.07%
+  (Baseline also had 99 predictions with NO overlap to any GT; sum = 1039)
+Pointwise MLP      |  1134 |  771 (68.0%) |  116 (10.2%) |  204 (18.0%) |   43 ( 3.8%) |     85.98% |  73.70% |   64.06%
+Pairwise MLP       |  1134 |  755 (66.6%) |  117 (10.3%) |  218 (19.2%) |   44 ( 3.9%) |     85.80% |  72.46% |   62.73%
+Listwise MLP       |  1134 |  758 (66.8%) |  122 (10.8%) |  215 (19.0%) |   39 ( 3.4%) |     85.80% |  73.12% |   62.98%
+
+3) PERFORMANCE BY GROUP SIZE (1, 2, 3, 4, 5, 6+)
+------------------------------------------------------------------------------------------------------------
+  [Group Size = 1]  (Groups = 219 | Exact Possible = 191)
+    Pointwise MLP   | Target=1: 219/219 (100.0%) | Exact: 191/219 ( 87.2%) | Exact+Lbl: 123 ( 56.2%) | MeanIoU: 0.9262
+    Pairwise MLP    | Target=1: 219/219 (100.0%) | Exact: 191/219 ( 87.2%) | Exact+Lbl: 123 ( 56.2%) | MeanIoU: 0.9262
+    Listwise MLP    | Target=1: 219/219 (100.0%) | Exact: 191/219 ( 87.2%) | Exact+Lbl: 123 ( 56.2%) | MeanIoU: 0.9262
+  [Group Size = 2]  (Groups = 302 | Exact Possible = 280)
+    Pointwise MLP   | Target=1: 262/302 ( 86.8%) | Exact: 247/302 ( 81.8%) | Exact+Lbl: 219 ( 72.5%) | MeanIoU: 0.9068
+    Pairwise MLP    | Target=1: 257/302 ( 85.1%) | Exact: 243/302 ( 80.5%) | Exact+Lbl: 214 ( 70.9%) | MeanIoU: 0.8971
+    Listwise MLP    | Target=1: 265/302 ( 87.8%) | Exact: 248/302 ( 82.1%) | Exact+Lbl: 215 ( 71.2%) | MeanIoU: 0.9103
+  [Group Size = 3]  (Groups = 238 | Exact Possible = 227)
+    Pointwise MLP   | Target=1: 183/238 ( 76.9%) | Exact: 178/238 ( 74.8%) | Exact+Lbl: 170 ( 71.4%) | MeanIoU: 0.8808
+    Pairwise MLP    | Target=1: 185/238 ( 77.7%) | Exact: 179/238 ( 75.2%) | Exact+Lbl: 172 ( 72.3%) | MeanIoU: 0.8905
+    Listwise MLP    | Target=1: 183/238 ( 76.9%) | Exact: 178/238 ( 74.8%) | Exact+Lbl: 170 ( 71.4%) | MeanIoU: 0.8880
+  [Group Size = 4]  (Groups = 155 | Exact Possible = 149)
+    Pointwise MLP   | Target=1: 121/155 ( 78.1%) | Exact: 118/155 ( 76.1%) | Exact+Lbl: 110 ( 71.0%) | MeanIoU: 0.8948
+    Pairwise MLP    | Target=1: 116/155 ( 74.8%) | Exact: 113/155 ( 72.9%) | Exact+Lbl: 103 ( 66.5%) | MeanIoU: 0.8825
+    Listwise MLP    | Target=1: 119/155 ( 76.8%) | Exact: 116/155 ( 74.8%) | Exact+Lbl: 106 ( 68.4%) | MeanIoU: 0.8869
+  [Group Size = 5]  (Groups = 81 | Exact Possible = 77)
+    Pointwise MLP   | Target=1:  57/81  ( 70.4%) | Exact:  54/81  ( 66.7%) | Exact+Lbl:  53 ( 65.4%) | MeanIoU: 0.8312
+    Pairwise MLP    | Target=1:  54/81  ( 66.7%) | Exact:  51/81  ( 63.0%) | Exact+Lbl:  50 ( 61.7%) | MeanIoU: 0.8205
+    Listwise MLP    | Target=1:  54/81  ( 66.7%) | Exact:  51/81  ( 63.0%) | Exact+Lbl:  50 ( 61.7%) | MeanIoU: 0.8203
+  [Group Size = 6+]  (Groups = 139 | Exact Possible = 129)
+    Pointwise MLP   | Target=1: 101/139 ( 72.7%) | Exact:  99/139 ( 71.2%) | Exact+Lbl:  96 ( 69.1%) | MeanIoU: 0.8439
+    Pairwise MLP    | Target=1:  97/139 ( 69.8%) | Exact:  95/139 ( 68.3%) | Exact+Lbl:  93 ( 66.9%) | MeanIoU: 0.8439
+    Listwise MLP    | Target=1:  98/139 ( 70.5%) | Exact:  96/139 ( 69.1%) | Exact+Lbl:  94 ( 67.6%) | MeanIoU: 0.8459
+
+4) TOP-K HIT RATES (k = 1, 2, 3, 4) — IF WE KEEP TOP-K CANDIDATES PER GROUP
+------------------------------------------------------------------------------------------------------------
+  A) ALL 1,134 GROUPS  (n=1134, Exact Possible=1053)
+  Method          | Top-k |     Target=1 Hit |        Exact Hit | Exact/Poss |    Exact+Lbl Hit | BestIoU@k
+  Pointwise MLP   | Top-1 |  943/1134 ( 83.2%) |  887/1134 ( 78.2%) |     84.24% |  771/1134 ( 68.0%) |    0.8903
+  Pointwise MLP   | Top-2 | 1070/1134 ( 94.4%) |  997/1134 ( 87.9%) |     94.68% |  866/1134 ( 76.4%) |    0.9431
+  Pointwise MLP   | Top-3 | 1110/1134 ( 97.9%) | 1033/1134 ( 91.1%) |     98.10% |  899/1134 ( 79.3%) |    0.9584
+  Pointwise MLP   | Top-4 | 1127/1134 ( 99.4%) | 1046/1134 ( 92.2%) |     99.34% |  912/1134 ( 80.4%) |    0.9648
+  --------------------------------------------------------------------------------------------------------
+  Pairwise MLP    | Top-1 |  928/1134 ( 81.8%) |  872/1134 ( 76.9%) |     82.81% |  755/1134 ( 66.6%) |    0.8873
+  Pairwise MLP    | Top-2 | 1094/1134 ( 96.5%) | 1020/1134 ( 90.0%) |     96.87% |  887/1134 ( 78.2%) |    0.9522
+  Pairwise MLP    | Top-3 | 1118/1134 ( 98.6%) | 1041/1134 ( 91.8%) |     98.86% |  907/1134 ( 80.0%) |    0.9614
+  Pairwise MLP    | Top-4 | 1126/1134 ( 99.3%) | 1046/1134 ( 92.2%) |     99.34% |  912/1134 ( 80.4%) |    0.9645
+  --------------------------------------------------------------------------------------------------------
+  Listwise MLP    | Top-1 |  938/1134 ( 82.7%) |  880/1134 ( 77.6%) |     83.57% |  758/1134 ( 66.8%) |    0.8912
+  Listwise MLP    | Top-2 | 1081/1134 ( 95.3%) | 1007/1134 ( 88.8%) |     95.63% |  874/1134 ( 77.1%) |    0.9470
+  Listwise MLP    | Top-3 | 1119/1134 ( 98.7%) | 1041/1134 ( 91.8%) |     98.86% |  907/1134 ( 80.0%) |    0.9616
+  Listwise MLP    | Top-4 | 1128/1134 ( 99.5%) | 1047/1134 ( 92.3%) |     99.43% |  913/1134 ( 80.5%) |    0.9651
+  --------------------------------------------------------------------------------------------------------
+  B) MULTI-CANDIDATE GROUPS ONLY (915 GROUPS, size >= 2)  (n=915, Exact Possible=862)
+  Method          | Top-k |     Target=1 Hit |        Exact Hit | Exact/Poss |    Exact+Lbl Hit | BestIoU@k
+  Pointwise MLP   | Top-1 |  724/915  ( 79.1%) |  696/915  ( 76.1%) |     80.74% |  648/915  ( 70.8%) |    0.8817
+  Pointwise MLP   | Top-2 |  851/915  ( 93.0%) |  806/915  ( 88.1%) |     93.50% |  743/915  ( 81.2%) |    0.9471
+  Pointwise MLP   | Top-3 |  891/915  ( 97.4%) |  842/915  ( 92.0%) |     97.68% |  776/915  ( 84.8%) |    0.9661
+  Pointwise MLP   | Top-4 |  908/915  ( 99.2%) |  855/915  ( 93.4%) |     99.19% |  789/915  ( 86.2%) |    0.9740
+  --------------------------------------------------------------------------------------------------------
+  Pairwise MLP    | Top-1 |  709/915  ( 77.5%) |  681/915  ( 74.4%) |     79.00% |  632/915  ( 69.1%) |    0.8780
+  Pairwise MLP    | Top-2 |  875/915  ( 95.6%) |  829/915  ( 90.6%) |     96.17% |  764/915  ( 83.5%) |    0.9585
+  Pairwise MLP    | Top-3 |  899/915  ( 98.2%) |  850/915  ( 92.9%) |     98.61% |  784/915  ( 85.7%) |    0.9698
+  Pairwise MLP    | Top-4 |  907/915  ( 99.1%) |  855/915  ( 93.4%) |     99.19% |  789/915  ( 86.2%) |    0.9737
+  --------------------------------------------------------------------------------------------------------
+  Listwise MLP    | Top-1 |  719/915  ( 78.6%) |  689/915  ( 75.3%) |     79.93% |  635/915  ( 69.4%) |    0.8828
+  Listwise MLP    | Top-2 |  862/915  ( 94.2%) |  816/915  ( 89.2%) |     94.66% |  751/915  ( 82.1%) |    0.9520
+  Listwise MLP    | Top-3 |  900/915  ( 98.4%) |  850/915  ( 92.9%) |     98.61% |  784/915  ( 85.7%) |    0.9701
+  Listwise MLP    | Top-4 |  909/915  ( 99.3%) |  856/915  ( 93.5%) |     99.30% |  790/915  ( 86.3%) |    0.9744
+  --------------------------------------------------------------------------------------------------------
+  C) LARGE GROUPS ONLY (size >= 4)  (n=375, Exact Possible=355)
+  Method          | Top-k |     Target=1 Hit |        Exact Hit | Exact/Poss |    Exact+Lbl Hit | BestIoU@k
+  Pointwise MLP   | Top-1 |  279/375  ( 74.4%) |  271/375  ( 72.3%) |     76.34% |  259/375  ( 69.1%) |    0.8622
+  Pointwise MLP   | Top-2 |  329/375  ( 87.7%) |  316/375  ( 84.3%) |     89.01% |  301/375  ( 80.3%) |    0.9276
+  Pointwise MLP   | Top-3 |  351/375  ( 93.6%) |  335/375  ( 89.3%) |     94.37% |  319/375  ( 85.1%) |    0.9542
+  Pointwise MLP   | Top-4 |  368/375  ( 98.1%) |  348/375  ( 92.8%) |     98.03% |  332/375  ( 88.5%) |    0.9737
+  --------------------------------------------------------------------------------------------------------
+  Pairwise MLP    | Top-1 |  267/375  ( 71.2%) |  259/375  ( 69.1%) |     72.96% |  246/375  ( 65.6%) |    0.8548
+  Pairwise MLP    | Top-2 |  342/375  ( 91.2%) |  326/375  ( 86.9%) |     91.83% |  311/375  ( 82.9%) |    0.9407
+  Pairwise MLP    | Top-3 |  359/375  ( 95.7%) |  343/375  ( 91.5%) |     96.62% |  327/375  ( 87.2%) |    0.9633
+  Pairwise MLP    | Top-4 |  367/375  ( 97.9%) |  348/375  ( 92.8%) |     98.03% |  332/375  ( 88.5%) |    0.9728
+  --------------------------------------------------------------------------------------------------------
+  Listwise MLP    | Top-1 |  271/375  ( 72.3%) |  263/375  ( 70.1%) |     74.08% |  250/375  ( 66.7%) |    0.8573
+  Listwise MLP    | Top-2 |  335/375  ( 89.3%) |  320/375  ( 85.3%) |     90.14% |  305/375  ( 81.3%) |    0.9329
+  Listwise MLP    | Top-3 |  360/375  ( 96.0%) |  343/375  ( 91.5%) |     96.62% |  327/375  ( 87.2%) |    0.9640
+  Listwise MLP    | Top-4 |  369/375  ( 98.4%) |  349/375  ( 93.1%) |     98.31% |  333/375  ( 88.8%) |    0.9745
+  --------------------------------------------------------------------------------------------------------
+
+5) PARTIAL PREDICTIONS CLOSENESS TO EXACT MATCH (HOW CLOSE ARE THE NON-EXACT TOP-1s?)
+------------------------------------------------------------------------------------------------------------
+  A) Quality of each method's OWN Partial Top-1 predictions (excluding Exact=1.0):
+  Method             | #Part | MeanIoU | MedIoU | AvgCharDiff | IoU>=.8 |  .6-.8 |  .4-.6 |   <.4 | TooLong/Short/Shift
+  --------------------------------------------------------------------------------------------------------
+  Baseline (tau=.5)  |   174 |  0.4997 | 0.5238 |     13.8 ch |       6 |     57 |     61 |    50 |          63/108/  3
+  Pointwise MLP      |   247 |  0.4965 | 0.5200 |     13.6 ch |       8 |     77 |     84 |    78 |         102/138/  7
+  Pairwise MLP       |   262 |  0.5124 | 0.5279 |     12.9 ch |       9 |     89 |     94 |    70 |         122/134/  6
+  Listwise MLP       |   254 |  0.5141 | 0.5385 |     12.8 ch |       8 |     89 |     87 |    70 |         111/137/  6
+  (Note on MLP Partials: out of the partial Top-1s, already the closest possible in group (target=1):
+    Pointwise MLP   : 56/247 had NO exact candidate in group and picked the best partial)
+    Pairwise MLP    : 56/262 had NO exact candidate in group and picked the best partial)
+    Listwise MLP    : 58/254 had NO exact candidate in group and picked the best partial)
+
+  B) How much each model moved BASELINE'S 181 Partial spans closer to Exact (Baseline Mean IoU = 0.5122):
+  Method             |     Closer Total | -> Exact | Closer Partial | Same/Worse |   Mean IoU (Delta)
+  --------------------------------------------------------------------------------------------------------
+  Pointwise MLP      |  71/181 ( 39.2%) |        9 |             62 |   38/72    | 0.5306 (+0.0184)
+  Pairwise MLP       |  80/181 ( 44.2%) |       21 |             59 |   37/64    | 0.5693 (+0.0571)
+  Listwise MLP       |  84/181 ( 46.4%) |       24 |             60 |   36/61    | 0.5843 (+0.0721)
+============================================================================================================

@@ -1,0 +1,2680 @@
+{
+  "ckpt": "models/best_lora_entityness_spanonly.pt",
+  "filters": {
+    "def3": {
+      "va40_thresholds": {
+        "cal_1pct": 0.361059,
+        "cal_2pct": 0.389189,
+        "cal_5pct": 0.513767
+      },
+      "splits": {
+        "lsf200_test": {
+          "raw_spans": 187,
+          "auc": 0.6997,
+          "greedy_nms": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 61.54,
+                "R": 38.25,
+                "F1": 47.17,
+                "covered_gold": 96,
+                "total_gold": 251,
+                "total_pred": 156
+              },
+              "partial_muc7": {
+                "P": 80.77,
+                "R": 50.2,
+                "F1": 61.92,
+                "covered_gold": 126,
+                "total_gold": 251,
+                "total_pred": 156
+              },
+              "candidate_mention": {
+                "P": 81.41,
+                "R": 51.39,
+                "F1": 63.01,
+                "covered_gold": 129,
+                "total_gold": 251,
+                "total_pred": 156
+              },
+              "boundary_mention": {
+                "P": 81.41,
+                "R": 51.79,
+                "F1": 63.31,
+                "covered_gold": 130,
+                "total_gold": 251,
+                "total_pred": 156
+              },
+              "neutral_mention": {
+                "P": 81.65,
+                "R": 51.39,
+                "F1": 63.08,
+                "tp": 129,
+                "fp": 29,
+                "neutral": 1,
+                "covered_gold": 129,
+                "total_gold": 251,
+                "total_pred": 156
+              }
+            },
+            "iou_credit": {
+              "n_exact": 96,
+              "n_partial": 30,
+              "n_pure_fp": 30,
+              "total_pred": 156,
+              "total_gold": 251,
+              "sum_iou_credit": 110.5166,
+              "net_iou_credit": 80.5166,
+              "net_credit_per_gold": 0.3208,
+              "soft_iou_P": 70.84,
+              "soft_iou_R": 44.03,
+              "soft_iou_F1": 54.31
+            },
+            "iou70_gt": 99
+          },
+          "cal_1pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 61.49,
+                "R": 36.25,
+                "F1": 45.61,
+                "covered_gold": 91,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "partial_muc7": {
+                "P": 81.76,
+                "R": 48.21,
+                "F1": 60.65,
+                "covered_gold": 121,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "candidate_mention": {
+                "P": 82.43,
+                "R": 49.4,
+                "F1": 61.78,
+                "covered_gold": 124,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "boundary_mention": {
+                "P": 82.43,
+                "R": 49.8,
+                "F1": 62.09,
+                "covered_gold": 125,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "neutral_mention": {
+                "P": 82.67,
+                "R": 49.4,
+                "F1": 61.85,
+                "tp": 124,
+                "fp": 26,
+                "neutral": 1,
+                "covered_gold": 124,
+                "total_gold": 251,
+                "total_pred": 148
+              }
+            },
+            "iou_credit": {
+              "n_exact": 91,
+              "n_partial": 30,
+              "n_pure_fp": 27,
+              "total_pred": 148,
+              "total_gold": 251,
+              "sum_iou_credit": 105.5166,
+              "net_iou_credit": 78.5166,
+              "net_credit_per_gold": 0.3128,
+              "soft_iou_P": 71.3,
+              "soft_iou_R": 42.04,
+              "soft_iou_F1": 52.89
+            },
+            "iou70_gt": 94,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 3,
+              "neutral_inert": 91,
+              "regressions_hurt": 5
+            }
+          },
+          "cal_2pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 61.49,
+                "R": 36.25,
+                "F1": 45.61,
+                "covered_gold": 91,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "partial_muc7": {
+                "P": 81.76,
+                "R": 48.21,
+                "F1": 60.65,
+                "covered_gold": 121,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "candidate_mention": {
+                "P": 82.43,
+                "R": 49.4,
+                "F1": 61.78,
+                "covered_gold": 124,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "boundary_mention": {
+                "P": 82.43,
+                "R": 49.8,
+                "F1": 62.09,
+                "covered_gold": 125,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "neutral_mention": {
+                "P": 82.67,
+                "R": 49.4,
+                "F1": 61.85,
+                "tp": 124,
+                "fp": 26,
+                "neutral": 1,
+                "covered_gold": 124,
+                "total_gold": 251,
+                "total_pred": 148
+              }
+            },
+            "iou_credit": {
+              "n_exact": 91,
+              "n_partial": 30,
+              "n_pure_fp": 27,
+              "total_pred": 148,
+              "total_gold": 251,
+              "sum_iou_credit": 105.5166,
+              "net_iou_credit": 78.5166,
+              "net_credit_per_gold": 0.3128,
+              "soft_iou_P": 71.3,
+              "soft_iou_R": 42.04,
+              "soft_iou_F1": 52.89
+            },
+            "iou70_gt": 94,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 3,
+              "neutral_inert": 91,
+              "regressions_hurt": 5
+            }
+          },
+          "cal_5pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 61.49,
+                "R": 36.25,
+                "F1": 45.61,
+                "covered_gold": 91,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "partial_muc7": {
+                "P": 81.76,
+                "R": 48.21,
+                "F1": 60.65,
+                "covered_gold": 121,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "candidate_mention": {
+                "P": 82.43,
+                "R": 49.4,
+                "F1": 61.78,
+                "covered_gold": 124,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "boundary_mention": {
+                "P": 82.43,
+                "R": 49.8,
+                "F1": 62.09,
+                "covered_gold": 125,
+                "total_gold": 251,
+                "total_pred": 148
+              },
+              "neutral_mention": {
+                "P": 82.67,
+                "R": 49.4,
+                "F1": 61.85,
+                "tp": 124,
+                "fp": 26,
+                "neutral": 1,
+                "covered_gold": 124,
+                "total_gold": 251,
+                "total_pred": 148
+              }
+            },
+            "iou_credit": {
+              "n_exact": 91,
+              "n_partial": 30,
+              "n_pure_fp": 27,
+              "total_pred": 148,
+              "total_gold": 251,
+              "sum_iou_credit": 105.5166,
+              "net_iou_credit": 78.5166,
+              "net_credit_per_gold": 0.3128,
+              "soft_iou_P": 71.3,
+              "soft_iou_R": 42.04,
+              "soft_iou_F1": 52.89
+            },
+            "iou70_gt": 94,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 3,
+              "neutral_inert": 91,
+              "regressions_hurt": 5
+            }
+          }
+        },
+        "val400": {
+          "raw_spans": 1290,
+          "auc": 0.7773,
+          "greedy_nms": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 67.95,
+                "R": 69.15,
+                "F1": 68.54,
+                "covered_gold": 706,
+                "total_gold": 1021,
+                "total_pred": 1039
+              },
+              "partial_muc7": {
+                "P": 82.0,
+                "R": 83.45,
+                "F1": 82.72,
+                "covered_gold": 852,
+                "total_gold": 1021,
+                "total_pred": 1039
+              },
+              "candidate_mention": {
+                "P": 82.58,
+                "R": 84.72,
+                "F1": 83.64,
+                "covered_gold": 865,
+                "total_gold": 1021,
+                "total_pred": 1039
+              },
+              "boundary_mention": {
+                "P": 84.12,
+                "R": 86.29,
+                "F1": 85.19,
+                "covered_gold": 881,
+                "total_gold": 1021,
+                "total_pred": 1039
+              },
+              "neutral_mention": {
+                "P": 82.7,
+                "R": 84.72,
+                "F1": 83.7,
+                "tp": 865,
+                "fp": 181,
+                "neutral": 9,
+                "covered_gold": 865,
+                "total_gold": 1021,
+                "total_pred": 1039
+              }
+            },
+            "iou_credit": {
+              "n_exact": 714,
+              "n_partial": 153,
+              "n_pure_fp": 172,
+              "total_pred": 1039,
+              "total_gold": 1021,
+              "sum_iou_credit": 793.2846,
+              "net_iou_credit": 621.2846,
+              "net_credit_per_gold": 0.6085,
+              "soft_iou_P": 76.35,
+              "soft_iou_R": 77.7,
+              "soft_iou_F1": 77.02
+            },
+            "iou70_gt": 742
+          },
+          "cal_1pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 69.52,
+                "R": 67.68,
+                "F1": 68.59,
+                "covered_gold": 691,
+                "total_gold": 1021,
+                "total_pred": 994
+              },
+              "partial_muc7": {
+                "P": 83.7,
+                "R": 81.49,
+                "F1": 82.58,
+                "covered_gold": 832,
+                "total_gold": 1021,
+                "total_pred": 994
+              },
+              "candidate_mention": {
+                "P": 84.31,
+                "R": 82.76,
+                "F1": 83.53,
+                "covered_gold": 845,
+                "total_gold": 1021,
+                "total_pred": 994
+              },
+              "boundary_mention": {
+                "P": 85.81,
+                "R": 84.13,
+                "F1": 84.97,
+                "covered_gold": 859,
+                "total_gold": 1021,
+                "total_pred": 994
+              },
+              "neutral_mention": {
+                "P": 84.42,
+                "R": 82.76,
+                "F1": 83.58,
+                "tp": 845,
+                "fp": 156,
+                "neutral": 9,
+                "covered_gold": 845,
+                "total_gold": 1021,
+                "total_pred": 994
+              }
+            },
+            "iou_credit": {
+              "n_exact": 699,
+              "n_partial": 147,
+              "n_pure_fp": 148,
+              "total_pred": 994,
+              "total_gold": 1021,
+              "sum_iou_credit": 775.754,
+              "net_iou_credit": 627.754,
+              "net_credit_per_gold": 0.6148,
+              "soft_iou_P": 78.04,
+              "soft_iou_R": 75.98,
+              "soft_iou_F1": 77.0
+            },
+            "iou70_gt": 727,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 30,
+              "neutral_inert": 691,
+              "regressions_hurt": 15
+            }
+          },
+          "cal_2pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 69.8,
+                "R": 67.68,
+                "F1": 68.72,
+                "covered_gold": 691,
+                "total_gold": 1021,
+                "total_pred": 990
+              },
+              "partial_muc7": {
+                "P": 83.94,
+                "R": 81.39,
+                "F1": 82.65,
+                "covered_gold": 831,
+                "total_gold": 1021,
+                "total_pred": 990
+              },
+              "candidate_mention": {
+                "P": 84.55,
+                "R": 82.66,
+                "F1": 83.59,
+                "covered_gold": 844,
+                "total_gold": 1021,
+                "total_pred": 990
+              },
+              "boundary_mention": {
+                "P": 86.06,
+                "R": 84.04,
+                "F1": 85.04,
+                "covered_gold": 858,
+                "total_gold": 1021,
+                "total_pred": 990
+              },
+              "neutral_mention": {
+                "P": 84.65,
+                "R": 82.66,
+                "F1": 83.65,
+                "tp": 844,
+                "fp": 153,
+                "neutral": 9,
+                "covered_gold": 844,
+                "total_gold": 1021,
+                "total_pred": 990
+              }
+            },
+            "iou_credit": {
+              "n_exact": 699,
+              "n_partial": 146,
+              "n_pure_fp": 145,
+              "total_pred": 990,
+              "total_gold": 1021,
+              "sum_iou_credit": 775.2124,
+              "net_iou_credit": 630.2124,
+              "net_credit_per_gold": 0.6173,
+              "soft_iou_P": 78.3,
+              "soft_iou_R": 75.93,
+              "soft_iou_F1": 77.1
+            },
+            "iou70_gt": 727,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 34,
+              "neutral_inert": 691,
+              "regressions_hurt": 15
+            }
+          },
+          "cal_5pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 70.06,
+                "R": 66.7,
+                "F1": 68.34,
+                "covered_gold": 681,
+                "total_gold": 1021,
+                "total_pred": 972
+              },
+              "partial_muc7": {
+                "P": 84.36,
+                "R": 80.31,
+                "F1": 82.29,
+                "covered_gold": 820,
+                "total_gold": 1021,
+                "total_pred": 972
+              },
+              "candidate_mention": {
+                "P": 84.98,
+                "R": 81.59,
+                "F1": 83.25,
+                "covered_gold": 833,
+                "total_gold": 1021,
+                "total_pred": 972
+              },
+              "boundary_mention": {
+                "P": 86.52,
+                "R": 82.96,
+                "F1": 84.7,
+                "covered_gold": 847,
+                "total_gold": 1021,
+                "total_pred": 972
+              },
+              "neutral_mention": {
+                "P": 85.09,
+                "R": 81.59,
+                "F1": 83.3,
+                "tp": 833,
+                "fp": 146,
+                "neutral": 9,
+                "covered_gold": 833,
+                "total_gold": 1021,
+                "total_pred": 972
+              }
+            },
+            "iou_credit": {
+              "n_exact": 689,
+              "n_partial": 145,
+              "n_pure_fp": 138,
+              "total_pred": 972,
+              "total_gold": 1021,
+              "sum_iou_credit": 764.2712,
+              "net_iou_credit": 626.2712,
+              "net_credit_per_gold": 0.6134,
+              "soft_iou_P": 78.63,
+              "soft_iou_R": 74.86,
+              "soft_iou_F1": 76.7
+            },
+            "iou70_gt": 716,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 42,
+              "neutral_inert": 681,
+              "regressions_hurt": 25
+            }
+          }
+        }
+      }
+    },
+    "def2": {
+      "va40_thresholds": {
+        "cal_1pct": 0.312816,
+        "cal_2pct": 0.376219,
+        "cal_5pct": 0.509548
+      },
+      "splits": {
+        "lsf200_test": {
+          "raw_spans": 212,
+          "auc": 0.7261,
+          "greedy_nms": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 59.22,
+                "R": 42.23,
+                "F1": 49.3,
+                "covered_gold": 106,
+                "total_gold": 251,
+                "total_pred": 179
+              },
+              "partial_muc7": {
+                "P": 77.09,
+                "R": 54.98,
+                "F1": 64.19,
+                "covered_gold": 138,
+                "total_gold": 251,
+                "total_pred": 179
+              },
+              "candidate_mention": {
+                "P": 78.21,
+                "R": 56.18,
+                "F1": 65.39,
+                "covered_gold": 141,
+                "total_gold": 251,
+                "total_pred": 179
+              },
+              "boundary_mention": {
+                "P": 79.33,
+                "R": 57.37,
+                "F1": 66.59,
+                "covered_gold": 144,
+                "total_gold": 251,
+                "total_pred": 179
+              },
+              "neutral_mention": {
+                "P": 78.33,
+                "R": 56.18,
+                "F1": 65.43,
+                "tp": 141,
+                "fp": 39,
+                "neutral": 2,
+                "covered_gold": 141,
+                "total_gold": 251,
+                "total_pred": 179
+              }
+            },
+            "iou_credit": {
+              "n_exact": 107,
+              "n_partial": 33,
+              "n_pure_fp": 39,
+              "total_pred": 179,
+              "total_gold": 251,
+              "sum_iou_credit": 122.9491,
+              "net_iou_credit": 83.9491,
+              "net_credit_per_gold": 0.3345,
+              "soft_iou_P": 68.69,
+              "soft_iou_R": 48.98,
+              "soft_iou_F1": 57.19
+            },
+            "iou70_gt": 110
+          },
+          "cal_1pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 59.88,
+                "R": 39.84,
+                "F1": 47.85,
+                "covered_gold": 100,
+                "total_gold": 251,
+                "total_pred": 167
+              },
+              "partial_muc7": {
+                "P": 79.04,
+                "R": 52.59,
+                "F1": 63.16,
+                "covered_gold": 132,
+                "total_gold": 251,
+                "total_pred": 167
+              },
+              "candidate_mention": {
+                "P": 80.24,
+                "R": 53.78,
+                "F1": 64.4,
+                "covered_gold": 135,
+                "total_gold": 251,
+                "total_pred": 167
+              },
+              "boundary_mention": {
+                "P": 80.84,
+                "R": 54.58,
+                "F1": 65.16,
+                "covered_gold": 137,
+                "total_gold": 251,
+                "total_pred": 167
+              },
+              "neutral_mention": {
+                "P": 80.36,
+                "R": 53.78,
+                "F1": 64.44,
+                "tp": 135,
+                "fp": 33,
+                "neutral": 2,
+                "covered_gold": 135,
+                "total_gold": 251,
+                "total_pred": 167
+              }
+            },
+            "iou_credit": {
+              "n_exact": 101,
+              "n_partial": 32,
+              "n_pure_fp": 34,
+              "total_pred": 167,
+              "total_gold": 251,
+              "sum_iou_credit": 116.3777,
+              "net_iou_credit": 82.3777,
+              "net_credit_per_gold": 0.3282,
+              "soft_iou_P": 69.69,
+              "soft_iou_R": 46.37,
+              "soft_iou_F1": 55.68
+            },
+            "iou70_gt": 104,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 6,
+              "neutral_inert": 100,
+              "regressions_hurt": 6
+            }
+          },
+          "cal_2pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 60.24,
+                "R": 39.84,
+                "F1": 47.96,
+                "covered_gold": 100,
+                "total_gold": 251,
+                "total_pred": 166
+              },
+              "partial_muc7": {
+                "P": 79.52,
+                "R": 52.59,
+                "F1": 63.31,
+                "covered_gold": 132,
+                "total_gold": 251,
+                "total_pred": 166
+              },
+              "candidate_mention": {
+                "P": 80.72,
+                "R": 53.78,
+                "F1": 64.56,
+                "covered_gold": 135,
+                "total_gold": 251,
+                "total_pred": 166
+              },
+              "boundary_mention": {
+                "P": 81.33,
+                "R": 54.58,
+                "F1": 65.32,
+                "covered_gold": 137,
+                "total_gold": 251,
+                "total_pred": 166
+              },
+              "neutral_mention": {
+                "P": 80.84,
+                "R": 53.78,
+                "F1": 64.59,
+                "tp": 135,
+                "fp": 32,
+                "neutral": 2,
+                "covered_gold": 135,
+                "total_gold": 251,
+                "total_pred": 166
+              }
+            },
+            "iou_credit": {
+              "n_exact": 101,
+              "n_partial": 32,
+              "n_pure_fp": 33,
+              "total_pred": 166,
+              "total_gold": 251,
+              "sum_iou_credit": 116.3777,
+              "net_iou_credit": 83.3777,
+              "net_credit_per_gold": 0.3322,
+              "soft_iou_P": 70.11,
+              "soft_iou_R": 46.37,
+              "soft_iou_F1": 55.82
+            },
+            "iou70_gt": 104,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 7,
+              "neutral_inert": 100,
+              "regressions_hurt": 6
+            }
+          },
+          "cal_5pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 59.76,
+                "R": 39.04,
+                "F1": 47.23,
+                "covered_gold": 98,
+                "total_gold": 251,
+                "total_pred": 164
+              },
+              "partial_muc7": {
+                "P": 79.27,
+                "R": 51.79,
+                "F1": 62.65,
+                "covered_gold": 130,
+                "total_gold": 251,
+                "total_pred": 164
+              },
+              "candidate_mention": {
+                "P": 80.49,
+                "R": 52.99,
+                "F1": 63.91,
+                "covered_gold": 133,
+                "total_gold": 251,
+                "total_pred": 164
+              },
+              "boundary_mention": {
+                "P": 81.1,
+                "R": 53.78,
+                "F1": 64.68,
+                "covered_gold": 135,
+                "total_gold": 251,
+                "total_pred": 164
+              },
+              "neutral_mention": {
+                "P": 80.61,
+                "R": 52.99,
+                "F1": 63.94,
+                "tp": 133,
+                "fp": 32,
+                "neutral": 2,
+                "covered_gold": 133,
+                "total_gold": 251,
+                "total_pred": 164
+              }
+            },
+            "iou_credit": {
+              "n_exact": 99,
+              "n_partial": 32,
+              "n_pure_fp": 33,
+              "total_pred": 164,
+              "total_gold": 251,
+              "sum_iou_credit": 114.3777,
+              "net_iou_credit": 81.3777,
+              "net_credit_per_gold": 0.3242,
+              "soft_iou_P": 69.74,
+              "soft_iou_R": 45.57,
+              "soft_iou_F1": 55.12
+            },
+            "iou70_gt": 102,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 7,
+              "neutral_inert": 98,
+              "regressions_hurt": 8
+            }
+          }
+        },
+        "val400": {
+          "raw_spans": 1364,
+          "auc": 0.7799,
+          "greedy_nms": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 66.7,
+                "R": 71.01,
+                "F1": 68.79,
+                "covered_gold": 725,
+                "total_gold": 1021,
+                "total_pred": 1087
+              },
+              "partial_muc7": {
+                "P": 80.22,
+                "R": 85.41,
+                "F1": 82.73,
+                "covered_gold": 872,
+                "total_gold": 1021,
+                "total_pred": 1087
+              },
+              "candidate_mention": {
+                "P": 81.05,
+                "R": 86.78,
+                "F1": 83.82,
+                "covered_gold": 886,
+                "total_gold": 1021,
+                "total_pred": 1087
+              },
+              "boundary_mention": {
+                "P": 83.26,
+                "R": 89.13,
+                "F1": 86.09,
+                "covered_gold": 910,
+                "total_gold": 1021,
+                "total_pred": 1087
+              },
+              "neutral_mention": {
+                "P": 81.14,
+                "R": 86.78,
+                "F1": 83.86,
+                "tp": 886,
+                "fp": 206,
+                "neutral": 12,
+                "covered_gold": 886,
+                "total_gold": 1021,
+                "total_pred": 1087
+              }
+            },
+            "iou_credit": {
+              "n_exact": 740,
+              "n_partial": 155,
+              "n_pure_fp": 192,
+              "total_pred": 1087,
+              "total_gold": 1021,
+              "sum_iou_credit": 820.169,
+              "net_iou_credit": 628.169,
+              "net_credit_per_gold": 0.6152,
+              "soft_iou_P": 75.45,
+              "soft_iou_R": 80.33,
+              "soft_iou_F1": 77.81
+            },
+            "iou70_gt": 770
+          },
+          "cal_1pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 67.98,
+                "R": 69.44,
+                "F1": 68.7,
+                "covered_gold": 709,
+                "total_gold": 1021,
+                "total_pred": 1043
+              },
+              "partial_muc7": {
+                "P": 81.59,
+                "R": 83.35,
+                "F1": 82.46,
+                "covered_gold": 851,
+                "total_gold": 1021,
+                "total_pred": 1043
+              },
+              "candidate_mention": {
+                "P": 82.45,
+                "R": 84.72,
+                "F1": 83.57,
+                "covered_gold": 865,
+                "total_gold": 1021,
+                "total_pred": 1043
+              },
+              "boundary_mention": {
+                "P": 84.66,
+                "R": 86.88,
+                "F1": 85.75,
+                "covered_gold": 887,
+                "total_gold": 1021,
+                "total_pred": 1043
+              },
+              "neutral_mention": {
+                "P": 82.54,
+                "R": 84.72,
+                "F1": 83.62,
+                "tp": 865,
+                "fp": 183,
+                "neutral": 12,
+                "covered_gold": 865,
+                "total_gold": 1021,
+                "total_pred": 1043
+              }
+            },
+            "iou_credit": {
+              "n_exact": 724,
+              "n_partial": 149,
+              "n_pure_fp": 170,
+              "total_pred": 1043,
+              "total_gold": 1021,
+              "sum_iou_credit": 801.6384,
+              "net_iou_credit": 631.6384,
+              "net_credit_per_gold": 0.6186,
+              "soft_iou_P": 76.86,
+              "soft_iou_R": 78.52,
+              "soft_iou_F1": 77.68
+            },
+            "iou70_gt": 754,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 28,
+              "neutral_inert": 709,
+              "regressions_hurt": 16
+            }
+          },
+          "cal_2pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 68.64,
+                "R": 69.25,
+                "F1": 68.94,
+                "covered_gold": 707,
+                "total_gold": 1021,
+                "total_pred": 1030
+              },
+              "partial_muc7": {
+                "P": 82.43,
+                "R": 83.15,
+                "F1": 82.79,
+                "covered_gold": 849,
+                "total_gold": 1021,
+                "total_pred": 1030
+              },
+              "candidate_mention": {
+                "P": 83.3,
+                "R": 84.52,
+                "F1": 83.91,
+                "covered_gold": 863,
+                "total_gold": 1021,
+                "total_pred": 1030
+              },
+              "boundary_mention": {
+                "P": 85.53,
+                "R": 86.68,
+                "F1": 86.1,
+                "covered_gold": 885,
+                "total_gold": 1021,
+                "total_pred": 1030
+              },
+              "neutral_mention": {
+                "P": 83.38,
+                "R": 84.52,
+                "F1": 83.95,
+                "tp": 863,
+                "fp": 172,
+                "neutral": 12,
+                "covered_gold": 863,
+                "total_gold": 1021,
+                "total_pred": 1030
+              }
+            },
+            "iou_credit": {
+              "n_exact": 722,
+              "n_partial": 149,
+              "n_pure_fp": 159,
+              "total_pred": 1030,
+              "total_gold": 1021,
+              "sum_iou_credit": 799.6384,
+              "net_iou_credit": 640.6384,
+              "net_credit_per_gold": 0.6275,
+              "soft_iou_P": 77.63,
+              "soft_iou_R": 78.32,
+              "soft_iou_F1": 77.98
+            },
+            "iou70_gt": 752,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 39,
+              "neutral_inert": 707,
+              "regressions_hurt": 18
+            }
+          },
+          "cal_5pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 69.15,
+                "R": 68.27,
+                "F1": 68.7,
+                "covered_gold": 697,
+                "total_gold": 1021,
+                "total_pred": 1008
+              },
+              "partial_muc7": {
+                "P": 83.04,
+                "R": 81.98,
+                "F1": 82.5,
+                "covered_gold": 837,
+                "total_gold": 1021,
+                "total_pred": 1008
+              },
+              "candidate_mention": {
+                "P": 83.83,
+                "R": 83.35,
+                "F1": 83.59,
+                "covered_gold": 851,
+                "total_gold": 1021,
+                "total_pred": 1008
+              },
+              "boundary_mention": {
+                "P": 86.11,
+                "R": 85.5,
+                "F1": 85.81,
+                "covered_gold": 873,
+                "total_gold": 1021,
+                "total_pred": 1008
+              },
+              "neutral_mention": {
+                "P": 83.93,
+                "R": 83.35,
+                "F1": 83.64,
+                "tp": 851,
+                "fp": 163,
+                "neutral": 11,
+                "covered_gold": 851,
+                "total_gold": 1021,
+                "total_pred": 1008
+              }
+            },
+            "iou_credit": {
+              "n_exact": 712,
+              "n_partial": 147,
+              "n_pure_fp": 149,
+              "total_pred": 1008,
+              "total_gold": 1021,
+              "sum_iou_credit": 788.1555,
+              "net_iou_credit": 639.1555,
+              "net_credit_per_gold": 0.626,
+              "soft_iou_P": 78.19,
+              "soft_iou_R": 77.19,
+              "soft_iou_F1": 77.69
+            },
+            "iou70_gt": 741,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 51,
+              "neutral_inert": 697,
+              "regressions_hurt": 28
+            }
+          }
+        }
+      }
+    },
+    "mc5": {
+      "va40_thresholds": {
+        "cal_1pct": 0.183661,
+        "cal_2pct": 0.213499,
+        "cal_5pct": 0.371928
+      },
+      "splits": {
+        "lsf200_test": {
+          "raw_spans": 267,
+          "auc": 0.7368,
+          "greedy_nms": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 54.13,
+                "R": 47.01,
+                "F1": 50.32,
+                "covered_gold": 118,
+                "total_gold": 251,
+                "total_pred": 218
+              },
+              "partial_muc7": {
+                "P": 71.56,
+                "R": 62.15,
+                "F1": 66.52,
+                "covered_gold": 156,
+                "total_gold": 251,
+                "total_pred": 218
+              },
+              "candidate_mention": {
+                "P": 72.48,
+                "R": 64.14,
+                "F1": 68.06,
+                "covered_gold": 161,
+                "total_gold": 251,
+                "total_pred": 218
+              },
+              "boundary_mention": {
+                "P": 74.77,
+                "R": 66.53,
+                "F1": 70.41,
+                "covered_gold": 167,
+                "total_gold": 251,
+                "total_pred": 218
+              },
+              "neutral_mention": {
+                "P": 72.85,
+                "R": 64.14,
+                "F1": 68.22,
+                "tp": 161,
+                "fp": 60,
+                "neutral": 2,
+                "covered_gold": 161,
+                "total_gold": 251,
+                "total_pred": 218
+              }
+            },
+            "iou_credit": {
+              "n_exact": 122,
+              "n_partial": 39,
+              "n_pure_fp": 57,
+              "total_pred": 218,
+              "total_gold": 251,
+              "sum_iou_credit": 140.8132,
+              "net_iou_credit": 83.8132,
+              "net_credit_per_gold": 0.3339,
+              "soft_iou_P": 64.59,
+              "soft_iou_R": 56.1,
+              "soft_iou_F1": 60.05
+            },
+            "iou70_gt": 125
+          },
+          "cal_1pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 55.17,
+                "R": 44.62,
+                "F1": 49.34,
+                "covered_gold": 112,
+                "total_gold": 251,
+                "total_pred": 203
+              },
+              "partial_muc7": {
+                "P": 73.4,
+                "R": 59.36,
+                "F1": 65.64,
+                "covered_gold": 149,
+                "total_gold": 251,
+                "total_pred": 203
+              },
+              "candidate_mention": {
+                "P": 74.38,
+                "R": 61.35,
+                "F1": 67.24,
+                "covered_gold": 154,
+                "total_gold": 251,
+                "total_pred": 203
+              },
+              "boundary_mention": {
+                "P": 76.35,
+                "R": 63.35,
+                "F1": 69.25,
+                "covered_gold": 159,
+                "total_gold": 251,
+                "total_pred": 203
+              },
+              "neutral_mention": {
+                "P": 74.76,
+                "R": 61.35,
+                "F1": 67.4,
+                "tp": 154,
+                "fp": 52,
+                "neutral": 2,
+                "covered_gold": 154,
+                "total_gold": 251,
+                "total_pred": 203
+              }
+            },
+            "iou_credit": {
+              "n_exact": 116,
+              "n_partial": 37,
+              "n_pure_fp": 50,
+              "total_pred": 203,
+              "total_gold": 251,
+              "sum_iou_credit": 133.8093,
+              "net_iou_credit": 83.8093,
+              "net_credit_per_gold": 0.3339,
+              "soft_iou_P": 65.92,
+              "soft_iou_R": 53.31,
+              "soft_iou_F1": 58.95
+            },
+            "iou70_gt": 119,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 9,
+              "neutral_inert": 112,
+              "regressions_hurt": 6
+            }
+          },
+          "cal_2pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 55.45,
+                "R": 44.62,
+                "F1": 49.45,
+                "covered_gold": 112,
+                "total_gold": 251,
+                "total_pred": 202
+              },
+              "partial_muc7": {
+                "P": 73.76,
+                "R": 59.36,
+                "F1": 65.78,
+                "covered_gold": 149,
+                "total_gold": 251,
+                "total_pred": 202
+              },
+              "candidate_mention": {
+                "P": 74.75,
+                "R": 61.35,
+                "F1": 67.39,
+                "covered_gold": 154,
+                "total_gold": 251,
+                "total_pred": 202
+              },
+              "boundary_mention": {
+                "P": 76.73,
+                "R": 63.35,
+                "F1": 69.4,
+                "covered_gold": 159,
+                "total_gold": 251,
+                "total_pred": 202
+              },
+              "neutral_mention": {
+                "P": 75.12,
+                "R": 61.35,
+                "F1": 67.54,
+                "tp": 154,
+                "fp": 51,
+                "neutral": 2,
+                "covered_gold": 154,
+                "total_gold": 251,
+                "total_pred": 202
+              }
+            },
+            "iou_credit": {
+              "n_exact": 116,
+              "n_partial": 37,
+              "n_pure_fp": 49,
+              "total_pred": 202,
+              "total_gold": 251,
+              "sum_iou_credit": 133.8093,
+              "net_iou_credit": 84.8093,
+              "net_credit_per_gold": 0.3379,
+              "soft_iou_P": 66.24,
+              "soft_iou_R": 53.31,
+              "soft_iou_F1": 59.08
+            },
+            "iou70_gt": 119,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 10,
+              "neutral_inert": 112,
+              "regressions_hurt": 6
+            }
+          },
+          "cal_5pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 56.35,
+                "R": 44.22,
+                "F1": 49.55,
+                "covered_gold": 111,
+                "total_gold": 251,
+                "total_pred": 197
+              },
+              "partial_muc7": {
+                "P": 74.62,
+                "R": 58.57,
+                "F1": 65.62,
+                "covered_gold": 147,
+                "total_gold": 251,
+                "total_pred": 197
+              },
+              "candidate_mention": {
+                "P": 75.63,
+                "R": 60.56,
+                "F1": 67.26,
+                "covered_gold": 152,
+                "total_gold": 251,
+                "total_pred": 197
+              },
+              "boundary_mention": {
+                "P": 77.66,
+                "R": 62.55,
+                "F1": 69.29,
+                "covered_gold": 157,
+                "total_gold": 251,
+                "total_pred": 197
+              },
+              "neutral_mention": {
+                "P": 76.0,
+                "R": 60.56,
+                "F1": 67.41,
+                "tp": 152,
+                "fp": 48,
+                "neutral": 2,
+                "covered_gold": 152,
+                "total_gold": 251,
+                "total_pred": 197
+              }
+            },
+            "iou_credit": {
+              "n_exact": 115,
+              "n_partial": 36,
+              "n_pure_fp": 46,
+              "total_pred": 197,
+              "total_gold": 251,
+              "sum_iou_credit": 132.1427,
+              "net_iou_credit": 86.1427,
+              "net_credit_per_gold": 0.3432,
+              "soft_iou_P": 67.08,
+              "soft_iou_R": 52.65,
+              "soft_iou_F1": 58.99
+            },
+            "iou70_gt": 118,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 14,
+              "neutral_inert": 111,
+              "regressions_hurt": 7
+            }
+          }
+        },
+        "val400": {
+          "raw_spans": 1625,
+          "auc": 0.8028,
+          "greedy_nms": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 63.17,
+                "R": 72.58,
+                "F1": 67.55,
+                "covered_gold": 741,
+                "total_gold": 1021,
+                "total_pred": 1173
+              },
+              "partial_muc7": {
+                "P": 77.15,
+                "R": 88.64,
+                "F1": 82.5,
+                "covered_gold": 905,
+                "total_gold": 1021,
+                "total_pred": 1173
+              },
+              "candidate_mention": {
+                "P": 78.18,
+                "R": 90.01,
+                "F1": 83.68,
+                "covered_gold": 919,
+                "total_gold": 1021,
+                "total_pred": 1173
+              },
+              "boundary_mention": {
+                "P": 80.56,
+                "R": 92.65,
+                "F1": 86.19,
+                "covered_gold": 946,
+                "total_gold": 1021,
+                "total_pred": 1173
+              },
+              "neutral_mention": {
+                "P": 78.21,
+                "R": 90.01,
+                "F1": 83.7,
+                "tp": 919,
+                "fp": 256,
+                "neutral": 15,
+                "covered_gold": 919,
+                "total_gold": 1021,
+                "total_pred": 1173
+              }
+            },
+            "iou_credit": {
+              "n_exact": 758,
+              "n_partial": 174,
+              "n_pure_fp": 241,
+              "total_pred": 1173,
+              "total_gold": 1021,
+              "sum_iou_credit": 849.2054,
+              "net_iou_credit": 608.2054,
+              "net_credit_per_gold": 0.5957,
+              "soft_iou_P": 72.4,
+              "soft_iou_R": 83.17,
+              "soft_iou_F1": 77.41
+            },
+            "iou70_gt": 795
+          },
+          "cal_1pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 64.82,
+                "R": 70.91,
+                "F1": 67.73,
+                "covered_gold": 724,
+                "total_gold": 1021,
+                "total_pred": 1117
+              },
+              "partial_muc7": {
+                "P": 79.14,
+                "R": 86.58,
+                "F1": 82.69,
+                "covered_gold": 884,
+                "total_gold": 1021,
+                "total_pred": 1117
+              },
+              "candidate_mention": {
+                "P": 80.21,
+                "R": 87.95,
+                "F1": 83.91,
+                "covered_gold": 898,
+                "total_gold": 1021,
+                "total_pred": 1117
+              },
+              "boundary_mention": {
+                "P": 82.63,
+                "R": 90.5,
+                "F1": 86.39,
+                "covered_gold": 924,
+                "total_gold": 1021,
+                "total_pred": 1117
+              },
+              "neutral_mention": {
+                "P": 80.25,
+                "R": 87.95,
+                "F1": 83.93,
+                "tp": 898,
+                "fp": 221,
+                "neutral": 15,
+                "covered_gold": 898,
+                "total_gold": 1021,
+                "total_pred": 1117
+              }
+            },
+            "iou_credit": {
+              "n_exact": 741,
+              "n_partial": 169,
+              "n_pure_fp": 207,
+              "total_pred": 1117,
+              "total_gold": 1021,
+              "sum_iou_credit": 829.734,
+              "net_iou_credit": 622.734,
+              "net_credit_per_gold": 0.6099,
+              "soft_iou_P": 74.28,
+              "soft_iou_R": 81.27,
+              "soft_iou_F1": 77.62
+            },
+            "iou70_gt": 778,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 39,
+              "neutral_inert": 724,
+              "regressions_hurt": 17
+            }
+          },
+          "cal_2pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 65.08,
+                "R": 70.81,
+                "F1": 67.82,
+                "covered_gold": 723,
+                "total_gold": 1021,
+                "total_pred": 1111
+              },
+              "partial_muc7": {
+                "P": 79.48,
+                "R": 86.48,
+                "F1": 82.83,
+                "covered_gold": 883,
+                "total_gold": 1021,
+                "total_pred": 1111
+              },
+              "candidate_mention": {
+                "P": 80.56,
+                "R": 87.86,
+                "F1": 84.05,
+                "covered_gold": 897,
+                "total_gold": 1021,
+                "total_pred": 1111
+              },
+              "boundary_mention": {
+                "P": 82.99,
+                "R": 90.4,
+                "F1": 86.54,
+                "covered_gold": 923,
+                "total_gold": 1021,
+                "total_pred": 1111
+              },
+              "neutral_mention": {
+                "P": 80.59,
+                "R": 87.86,
+                "F1": 84.07,
+                "tp": 897,
+                "fp": 216,
+                "neutral": 15,
+                "covered_gold": 897,
+                "total_gold": 1021,
+                "total_pred": 1111
+              }
+            },
+            "iou_credit": {
+              "n_exact": 740,
+              "n_partial": 169,
+              "n_pure_fp": 202,
+              "total_pred": 1111,
+              "total_gold": 1021,
+              "sum_iou_credit": 828.734,
+              "net_iou_credit": 626.734,
+              "net_credit_per_gold": 0.6138,
+              "soft_iou_P": 74.59,
+              "soft_iou_R": 81.17,
+              "soft_iou_F1": 77.74
+            },
+            "iou70_gt": 777,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 44,
+              "neutral_inert": 723,
+              "regressions_hurt": 18
+            }
+          },
+          "cal_5pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 66.98,
+                "R": 69.93,
+                "F1": 68.42,
+                "covered_gold": 714,
+                "total_gold": 1021,
+                "total_pred": 1066
+              },
+              "partial_muc7": {
+                "P": 81.52,
+                "R": 85.11,
+                "F1": 83.28,
+                "covered_gold": 869,
+                "total_gold": 1021,
+                "total_pred": 1066
+              },
+              "candidate_mention": {
+                "P": 82.55,
+                "R": 86.48,
+                "F1": 84.47,
+                "covered_gold": 883,
+                "total_gold": 1021,
+                "total_pred": 1066
+              },
+              "boundary_mention": {
+                "P": 84.9,
+                "R": 88.83,
+                "F1": 86.82,
+                "covered_gold": 907,
+                "total_gold": 1021,
+                "total_pred": 1066
+              },
+              "neutral_mention": {
+                "P": 82.6,
+                "R": 86.48,
+                "F1": 84.5,
+                "tp": 883,
+                "fp": 186,
+                "neutral": 14,
+                "covered_gold": 883,
+                "total_gold": 1021,
+                "total_pred": 1066
+              }
+            },
+            "iou_credit": {
+              "n_exact": 731,
+              "n_partial": 162,
+              "n_pure_fp": 173,
+              "total_pred": 1066,
+              "total_gold": 1021,
+              "sum_iou_credit": 817.2034,
+              "net_iou_credit": 644.2034,
+              "net_credit_per_gold": 0.631,
+              "soft_iou_P": 76.66,
+              "soft_iou_R": 80.04,
+              "soft_iou_F1": 78.31
+            },
+            "iou70_gt": 768,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 80,
+              "neutral_inert": 714,
+              "regressions_hurt": 27
+            }
+          }
+        }
+      }
+    },
+    "crc_ov_nono": {
+      "va40_thresholds": {
+        "cal_1pct": 0.059448,
+        "cal_2pct": 0.114446,
+        "cal_5pct": 0.196665
+      },
+      "splits": {
+        "lsf200_test": {
+          "raw_spans": 544,
+          "auc": 0.8185,
+          "greedy_nms": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 41.46,
+                "R": 54.18,
+                "F1": 46.98,
+                "covered_gold": 136,
+                "total_gold": 251,
+                "total_pred": 328
+              },
+              "partial_muc7": {
+                "P": 55.49,
+                "R": 72.51,
+                "F1": 62.87,
+                "covered_gold": 182,
+                "total_gold": 251,
+                "total_pred": 328
+              },
+              "candidate_mention": {
+                "P": 56.4,
+                "R": 74.1,
+                "F1": 64.05,
+                "covered_gold": 186,
+                "total_gold": 251,
+                "total_pred": 328
+              },
+              "boundary_mention": {
+                "P": 59.15,
+                "R": 78.09,
+                "F1": 67.31,
+                "covered_gold": 196,
+                "total_gold": 251,
+                "total_pred": 328
+              },
+              "neutral_mention": {
+                "P": 56.53,
+                "R": 74.1,
+                "F1": 64.14,
+                "tp": 186,
+                "fp": 143,
+                "neutral": 3,
+                "covered_gold": 186,
+                "total_gold": 251,
+                "total_pred": 328
+              }
+            },
+            "iou_credit": {
+              "n_exact": 143,
+              "n_partial": 48,
+              "n_pure_fp": 137,
+              "total_pred": 328,
+              "total_gold": 251,
+              "sum_iou_credit": 165.7798,
+              "net_iou_credit": 28.7798,
+              "net_credit_per_gold": 0.1147,
+              "soft_iou_P": 50.54,
+              "soft_iou_R": 66.05,
+              "soft_iou_F1": 57.26
+            },
+            "iou70_gt": 148
+          },
+          "cal_1pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 46.18,
+                "R": 52.99,
+                "F1": 49.35,
+                "covered_gold": 133,
+                "total_gold": 251,
+                "total_pred": 288
+              },
+              "partial_muc7": {
+                "P": 61.46,
+                "R": 70.52,
+                "F1": 65.68,
+                "covered_gold": 177,
+                "total_gold": 251,
+                "total_pred": 288
+              },
+              "candidate_mention": {
+                "P": 62.5,
+                "R": 72.11,
+                "F1": 66.96,
+                "covered_gold": 181,
+                "total_gold": 251,
+                "total_pred": 288
+              },
+              "boundary_mention": {
+                "P": 65.28,
+                "R": 75.7,
+                "F1": 70.1,
+                "covered_gold": 190,
+                "total_gold": 251,
+                "total_pred": 288
+              },
+              "neutral_mention": {
+                "P": 62.63,
+                "R": 72.11,
+                "F1": 67.04,
+                "tp": 181,
+                "fp": 108,
+                "neutral": 3,
+                "covered_gold": 181,
+                "total_gold": 251,
+                "total_pred": 288
+              }
+            },
+            "iou_credit": {
+              "n_exact": 140,
+              "n_partial": 45,
+              "n_pure_fp": 103,
+              "total_pred": 288,
+              "total_gold": 251,
+              "sum_iou_credit": 161.464,
+              "net_iou_credit": 58.464,
+              "net_credit_per_gold": 0.2329,
+              "soft_iou_P": 56.06,
+              "soft_iou_R": 64.33,
+              "soft_iou_F1": 59.91
+            },
+            "iou70_gt": 145,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 37,
+              "neutral_inert": 133,
+              "regressions_hurt": 3
+            }
+          },
+          "cal_2pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 47.65,
+                "R": 52.59,
+                "F1": 50.0,
+                "covered_gold": 132,
+                "total_gold": 251,
+                "total_pred": 277
+              },
+              "partial_muc7": {
+                "P": 63.54,
+                "R": 70.12,
+                "F1": 66.67,
+                "covered_gold": 176,
+                "total_gold": 251,
+                "total_pred": 277
+              },
+              "candidate_mention": {
+                "P": 64.62,
+                "R": 71.71,
+                "F1": 67.98,
+                "covered_gold": 180,
+                "total_gold": 251,
+                "total_pred": 277
+              },
+              "boundary_mention": {
+                "P": 67.15,
+                "R": 74.9,
+                "F1": 70.81,
+                "covered_gold": 188,
+                "total_gold": 251,
+                "total_pred": 277
+              },
+              "neutral_mention": {
+                "P": 64.75,
+                "R": 71.71,
+                "F1": 68.05,
+                "tp": 180,
+                "fp": 98,
+                "neutral": 3,
+                "covered_gold": 180,
+                "total_gold": 251,
+                "total_pred": 277
+              }
+            },
+            "iou_credit": {
+              "n_exact": 139,
+              "n_partial": 44,
+              "n_pure_fp": 94,
+              "total_pred": 277,
+              "total_gold": 251,
+              "sum_iou_credit": 159.8926,
+              "net_iou_credit": 65.8926,
+              "net_credit_per_gold": 0.2625,
+              "soft_iou_P": 57.72,
+              "soft_iou_R": 63.7,
+              "soft_iou_F1": 60.57
+            },
+            "iou70_gt": 144,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 47,
+              "neutral_inert": 132,
+              "regressions_hurt": 4
+            }
+          },
+          "cal_5pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 48.85,
+                "R": 50.6,
+                "F1": 49.71,
+                "covered_gold": 127,
+                "total_gold": 251,
+                "total_pred": 260
+              },
+              "partial_muc7": {
+                "P": 65.38,
+                "R": 67.73,
+                "F1": 66.54,
+                "covered_gold": 170,
+                "total_gold": 251,
+                "total_pred": 260
+              },
+              "candidate_mention": {
+                "P": 66.54,
+                "R": 69.32,
+                "F1": 67.9,
+                "covered_gold": 174,
+                "total_gold": 251,
+                "total_pred": 260
+              },
+              "boundary_mention": {
+                "P": 68.85,
+                "R": 72.11,
+                "F1": 70.44,
+                "covered_gold": 181,
+                "total_gold": 251,
+                "total_pred": 260
+              },
+              "neutral_mention": {
+                "P": 66.67,
+                "R": 69.32,
+                "F1": 67.97,
+                "tp": 174,
+                "fp": 87,
+                "neutral": 3,
+                "covered_gold": 174,
+                "total_gold": 251,
+                "total_pred": 260
+              }
+            },
+            "iou_credit": {
+              "n_exact": 133,
+              "n_partial": 43,
+              "n_pure_fp": 84,
+              "total_pred": 260,
+              "total_gold": 251,
+              "sum_iou_credit": 153.1889,
+              "net_iou_credit": 69.1889,
+              "net_credit_per_gold": 0.2757,
+              "soft_iou_P": 58.92,
+              "soft_iou_R": 61.03,
+              "soft_iou_F1": 59.96
+            },
+            "iou70_gt": 137,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 59,
+              "neutral_inert": 127,
+              "regressions_hurt": 9
+            }
+          }
+        },
+        "val400": {
+          "raw_spans": 2799,
+          "auc": 0.8442,
+          "greedy_nms": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 57.05,
+                "R": 76.49,
+                "F1": 65.36,
+                "covered_gold": 781,
+                "total_gold": 1021,
+                "total_pred": 1369
+              },
+              "partial_muc7": {
+                "P": 70.05,
+                "R": 93.93,
+                "F1": 80.25,
+                "covered_gold": 959,
+                "total_gold": 1021,
+                "total_pred": 1369
+              },
+              "candidate_mention": {
+                "P": 71.29,
+                "R": 95.3,
+                "F1": 81.57,
+                "covered_gold": 973,
+                "total_gold": 1021,
+                "total_pred": 1369
+              },
+              "boundary_mention": {
+                "P": 73.63,
+                "R": 97.94,
+                "F1": 84.06,
+                "covered_gold": 1000,
+                "total_gold": 1021,
+                "total_pred": 1369
+              },
+              "neutral_mention": {
+                "P": 71.23,
+                "R": 95.3,
+                "F1": 81.52,
+                "tp": 973,
+                "fp": 393,
+                "neutral": 20,
+                "covered_gold": 973,
+                "total_gold": 1021,
+                "total_pred": 1369
+              }
+            },
+            "iou_credit": {
+              "n_exact": 799,
+              "n_partial": 189,
+              "n_pure_fp": 381,
+              "total_pred": 1369,
+              "total_gold": 1021,
+              "sum_iou_credit": 893.9144,
+              "net_iou_credit": 512.9144,
+              "net_credit_per_gold": 0.5024,
+              "soft_iou_P": 65.3,
+              "soft_iou_R": 87.55,
+              "soft_iou_F1": 74.8
+            },
+            "iou70_gt": 831
+          },
+          "cal_1pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 61.05,
+                "R": 75.22,
+                "F1": 67.4,
+                "covered_gold": 768,
+                "total_gold": 1021,
+                "total_pred": 1258
+              },
+              "partial_muc7": {
+                "P": 75.04,
+                "R": 92.46,
+                "F1": 82.84,
+                "covered_gold": 944,
+                "total_gold": 1021,
+                "total_pred": 1258
+              },
+              "candidate_mention": {
+                "P": 76.23,
+                "R": 93.83,
+                "F1": 84.12,
+                "covered_gold": 958,
+                "total_gold": 1021,
+                "total_pred": 1258
+              },
+              "boundary_mention": {
+                "P": 78.54,
+                "R": 96.18,
+                "F1": 86.47,
+                "covered_gold": 982,
+                "total_gold": 1021,
+                "total_pred": 1258
+              },
+              "neutral_mention": {
+                "P": 76.21,
+                "R": 93.83,
+                "F1": 84.11,
+                "tp": 958,
+                "fp": 299,
+                "neutral": 18,
+                "covered_gold": 958,
+                "total_gold": 1021,
+                "total_pred": 1258
+              }
+            },
+            "iou_credit": {
+              "n_exact": 785,
+              "n_partial": 185,
+              "n_pure_fp": 288,
+              "total_pred": 1258,
+              "total_gold": 1021,
+              "sum_iou_credit": 878.5342,
+              "net_iou_credit": 590.5342,
+              "net_credit_per_gold": 0.5784,
+              "soft_iou_P": 69.84,
+              "soft_iou_R": 86.05,
+              "soft_iou_F1": 77.1
+            },
+            "iou70_gt": 817,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 98,
+              "neutral_inert": 768,
+              "regressions_hurt": 13
+            }
+          },
+          "cal_2pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 62.11,
+                "R": 74.34,
+                "F1": 67.68,
+                "covered_gold": 759,
+                "total_gold": 1021,
+                "total_pred": 1222
+              },
+              "partial_muc7": {
+                "P": 76.19,
+                "R": 91.19,
+                "F1": 83.01,
+                "covered_gold": 931,
+                "total_gold": 1021,
+                "total_pred": 1222
+              },
+              "candidate_mention": {
+                "P": 77.41,
+                "R": 92.56,
+                "F1": 84.31,
+                "covered_gold": 945,
+                "total_gold": 1021,
+                "total_pred": 1222
+              },
+              "boundary_mention": {
+                "P": 79.79,
+                "R": 94.91,
+                "F1": 86.69,
+                "covered_gold": 969,
+                "total_gold": 1021,
+                "total_pred": 1222
+              },
+              "neutral_mention": {
+                "P": 77.4,
+                "R": 92.56,
+                "F1": 84.3,
+                "tp": 945,
+                "fp": 276,
+                "neutral": 18,
+                "covered_gold": 945,
+                "total_gold": 1021,
+                "total_pred": 1222
+              }
+            },
+            "iou_credit": {
+              "n_exact": 776,
+              "n_partial": 181,
+              "n_pure_fp": 265,
+              "total_pred": 1222,
+              "total_gold": 1021,
+              "sum_iou_credit": 867.9653,
+              "net_iou_credit": 602.9653,
+              "net_credit_per_gold": 0.5906,
+              "soft_iou_P": 71.03,
+              "soft_iou_R": 85.01,
+              "soft_iou_F1": 77.39
+            },
+            "iou70_gt": 808,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 125,
+              "neutral_inert": 759,
+              "regressions_hurt": 22
+            }
+          },
+          "cal_5pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 63.17,
+                "R": 73.07,
+                "F1": 67.76,
+                "covered_gold": 746,
+                "total_gold": 1021,
+                "total_pred": 1181
+              },
+              "partial_muc7": {
+                "P": 77.56,
+                "R": 89.72,
+                "F1": 83.2,
+                "covered_gold": 916,
+                "total_gold": 1021,
+                "total_pred": 1181
+              },
+              "candidate_mention": {
+                "P": 78.83,
+                "R": 91.19,
+                "F1": 84.56,
+                "covered_gold": 931,
+                "total_gold": 1021,
+                "total_pred": 1181
+              },
+              "boundary_mention": {
+                "P": 81.2,
+                "R": 93.54,
+                "F1": 86.93,
+                "covered_gold": 955,
+                "total_gold": 1021,
+                "total_pred": 1181
+              },
+              "neutral_mention": {
+                "P": 78.83,
+                "R": 91.19,
+                "F1": 84.56,
+                "tp": 931,
+                "fp": 250,
+                "neutral": 18,
+                "covered_gold": 931,
+                "total_gold": 1021,
+                "total_pred": 1181
+              }
+            },
+            "iou_credit": {
+              "n_exact": 763,
+              "n_partial": 179,
+              "n_pure_fp": 239,
+              "total_pred": 1181,
+              "total_gold": 1021,
+              "sum_iou_credit": 854.4117,
+              "net_iou_credit": 615.4117,
+              "net_credit_per_gold": 0.6028,
+              "soft_iou_P": 72.35,
+              "soft_iou_R": 83.68,
+              "soft_iou_F1": 77.6
+            },
+            "iou70_gt": 795,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 153,
+              "neutral_inert": 746,
+              "regressions_hurt": 35
+            }
+          }
+        }
+      }
+    },
+    "crc_ex_nono": {
+      "va40_thresholds": {
+        "cal_1pct": 0.025885,
+        "cal_2pct": 0.050153,
+        "cal_5pct": 0.142542
+      },
+      "splits": {
+        "lsf200_test": {
+          "raw_spans": 1087,
+          "auc": 0.8936,
+          "greedy_nms": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 26.67,
+                "R": 58.96,
+                "F1": 36.72,
+                "covered_gold": 148,
+                "total_gold": 251,
+                "total_pred": 555
+              },
+              "partial_muc7": {
+                "P": 35.32,
+                "R": 78.09,
+                "F1": 48.64,
+                "covered_gold": 196,
+                "total_gold": 251,
+                "total_pred": 555
+              },
+              "candidate_mention": {
+                "P": 36.58,
+                "R": 80.08,
+                "F1": 50.22,
+                "covered_gold": 201,
+                "total_gold": 251,
+                "total_pred": 555
+              },
+              "boundary_mention": {
+                "P": 40.36,
+                "R": 88.84,
+                "F1": 55.51,
+                "covered_gold": 223,
+                "total_gold": 251,
+                "total_pred": 555
+              },
+              "neutral_mention": {
+                "P": 36.35,
+                "R": 80.08,
+                "F1": 50.0,
+                "tp": 201,
+                "fp": 352,
+                "neutral": 7,
+                "covered_gold": 201,
+                "total_gold": 251,
+                "total_pred": 555
+              }
+            },
+            "iou_credit": {
+              "n_exact": 164,
+              "n_partial": 53,
+              "n_pure_fp": 338,
+              "total_pred": 555,
+              "total_gold": 251,
+              "sum_iou_credit": 189.6923,
+              "net_iou_credit": -148.3077,
+              "net_credit_per_gold": -0.5909,
+              "soft_iou_P": 34.18,
+              "soft_iou_R": 75.57,
+              "soft_iou_F1": 47.07
+            },
+            "iou70_gt": 170
+          },
+          "cal_1pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 38.98,
+                "R": 57.77,
+                "F1": 46.55,
+                "covered_gold": 145,
+                "total_gold": 251,
+                "total_pred": 372
+              },
+              "partial_muc7": {
+                "P": 51.61,
+                "R": 76.49,
+                "F1": 61.64,
+                "covered_gold": 192,
+                "total_gold": 251,
+                "total_pred": 372
+              },
+              "candidate_mention": {
+                "P": 53.49,
+                "R": 78.09,
+                "F1": 63.49,
+                "covered_gold": 196,
+                "total_gold": 251,
+                "total_pred": 372
+              },
+              "boundary_mention": {
+                "P": 58.87,
+                "R": 86.45,
+                "F1": 70.04,
+                "covered_gold": 217,
+                "total_gold": 251,
+                "total_pred": 372
+              },
+              "neutral_mention": {
+                "P": 53.12,
+                "R": 78.09,
+                "F1": 63.23,
+                "tp": 196,
+                "fp": 173,
+                "neutral": 7,
+                "covered_gold": 196,
+                "total_gold": 251,
+                "total_pred": 372
+              }
+            },
+            "iou_credit": {
+              "n_exact": 161,
+              "n_partial": 51,
+              "n_pure_fp": 160,
+              "total_pred": 372,
+              "total_gold": 251,
+              "sum_iou_credit": 186.0099,
+              "net_iou_credit": 26.0099,
+              "net_credit_per_gold": 0.1036,
+              "soft_iou_P": 50.0,
+              "soft_iou_R": 74.11,
+              "soft_iou_F1": 59.71
+            },
+            "iou70_gt": 167,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 180,
+              "neutral_inert": 145,
+              "regressions_hurt": 3
+            }
+          },
+          "cal_2pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 40.97,
+                "R": 56.97,
+                "F1": 47.67,
+                "covered_gold": 143,
+                "total_gold": 251,
+                "total_pred": 349
+              },
+              "partial_muc7": {
+                "P": 54.15,
+                "R": 75.3,
+                "F1": 63.0,
+                "covered_gold": 189,
+                "total_gold": 251,
+                "total_pred": 349
+              },
+              "candidate_mention": {
+                "P": 56.16,
+                "R": 76.89,
+                "F1": 64.91,
+                "covered_gold": 193,
+                "total_gold": 251,
+                "total_pred": 349
+              },
+              "boundary_mention": {
+                "P": 61.32,
+                "R": 84.46,
+                "F1": 71.05,
+                "covered_gold": 212,
+                "total_gold": 251,
+                "total_pred": 349
+              },
+              "neutral_mention": {
+                "P": 55.78,
+                "R": 76.89,
+                "F1": 64.66,
+                "tp": 193,
+                "fp": 153,
+                "neutral": 7,
+                "covered_gold": 193,
+                "total_gold": 251,
+                "total_pred": 349
+              }
+            },
+            "iou_credit": {
+              "n_exact": 158,
+              "n_partial": 49,
+              "n_pure_fp": 142,
+              "total_pred": 349,
+              "total_gold": 251,
+              "sum_iou_credit": 181.8766,
+              "net_iou_credit": 39.8766,
+              "net_credit_per_gold": 0.1589,
+              "soft_iou_P": 52.11,
+              "soft_iou_R": 72.46,
+              "soft_iou_F1": 60.63
+            },
+            "iou70_gt": 164,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 201,
+              "neutral_inert": 143,
+              "regressions_hurt": 5
+            }
+          },
+          "cal_5pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 44.2,
+                "R": 56.18,
+                "F1": 49.47,
+                "covered_gold": 141,
+                "total_gold": 251,
+                "total_pred": 319
+              },
+              "partial_muc7": {
+                "P": 58.31,
+                "R": 74.1,
+                "F1": 65.26,
+                "covered_gold": 186,
+                "total_gold": 251,
+                "total_pred": 319
+              },
+              "candidate_mention": {
+                "P": 59.87,
+                "R": 75.7,
+                "F1": 66.86,
+                "covered_gold": 190,
+                "total_gold": 251,
+                "total_pred": 319
+              },
+              "boundary_mention": {
+                "P": 64.58,
+                "R": 82.07,
+                "F1": 72.28,
+                "covered_gold": 206,
+                "total_gold": 251,
+                "total_pred": 319
+              },
+              "neutral_mention": {
+                "P": 59.75,
+                "R": 75.7,
+                "F1": 66.78,
+                "tp": 190,
+                "fp": 128,
+                "neutral": 5,
+                "covered_gold": 190,
+                "total_gold": 251,
+                "total_pred": 319
+              }
+            },
+            "iou_credit": {
+              "n_exact": 154,
+              "n_partial": 47,
+              "n_pure_fp": 118,
+              "total_pred": 319,
+              "total_gold": 251,
+              "sum_iou_credit": 176.9046,
+              "net_iou_credit": 58.9046,
+              "net_credit_per_gold": 0.2347,
+              "soft_iou_P": 55.46,
+              "soft_iou_R": 70.48,
+              "soft_iou_F1": 62.07
+            },
+            "iou70_gt": 160,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 229,
+              "neutral_inert": 141,
+              "regressions_hurt": 7
+            }
+          }
+        },
+        "val400": {
+          "raw_spans": 4731,
+          "auc": 0.9352,
+          "greedy_nms": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 39.08,
+                "R": 76.79,
+                "F1": 51.8,
+                "covered_gold": 784,
+                "total_gold": 1021,
+                "total_pred": 2006
+              },
+              "partial_muc7": {
+                "P": 48.06,
+                "R": 94.42,
+                "F1": 63.69,
+                "covered_gold": 964,
+                "total_gold": 1021,
+                "total_pred": 2006
+              },
+              "candidate_mention": {
+                "P": 49.4,
+                "R": 95.79,
+                "F1": 65.19,
+                "covered_gold": 978,
+                "total_gold": 1021,
+                "total_pred": 2006
+              },
+              "boundary_mention": {
+                "P": 51.1,
+                "R": 98.53,
+                "F1": 67.3,
+                "covered_gold": 1006,
+                "total_gold": 1021,
+                "total_pred": 2006
+              },
+              "neutral_mention": {
+                "P": 49.07,
+                "R": 95.79,
+                "F1": 64.9,
+                "tp": 978,
+                "fp": 1015,
+                "neutral": 30,
+                "covered_gold": 978,
+                "total_gold": 1021,
+                "total_pred": 2006
+              }
+            },
+            "iou_credit": {
+              "n_exact": 803,
+              "n_partial": 191,
+              "n_pure_fp": 1012,
+              "total_pred": 2006,
+              "total_gold": 1021,
+              "sum_iou_credit": 899.5517,
+              "net_iou_credit": -112.4483,
+              "net_credit_per_gold": -0.1101,
+              "soft_iou_P": 44.84,
+              "soft_iou_R": 88.1,
+              "soft_iou_F1": 59.44
+            },
+            "iou70_gt": 835
+          },
+          "cal_1pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 57.72,
+                "R": 76.2,
+                "F1": 65.68,
+                "covered_gold": 778,
+                "total_gold": 1021,
+                "total_pred": 1348
+              },
+              "partial_muc7": {
+                "P": 70.92,
+                "R": 93.63,
+                "F1": 80.71,
+                "covered_gold": 956,
+                "total_gold": 1021,
+                "total_pred": 1348
+              },
+              "candidate_mention": {
+                "P": 72.55,
+                "R": 95.0,
+                "F1": 82.27,
+                "covered_gold": 970,
+                "total_gold": 1021,
+                "total_pred": 1348
+              },
+              "boundary_mention": {
+                "P": 74.85,
+                "R": 97.55,
+                "F1": 84.71,
+                "covered_gold": 996,
+                "total_gold": 1021,
+                "total_pred": 1348
+              },
+              "neutral_mention": {
+                "P": 72.39,
+                "R": 95.0,
+                "F1": 82.17,
+                "tp": 970,
+                "fp": 370,
+                "neutral": 25,
+                "covered_gold": 970,
+                "total_gold": 1021,
+                "total_pred": 1348
+              }
+            },
+            "iou_credit": {
+              "n_exact": 796,
+              "n_partial": 188,
+              "n_pure_fp": 364,
+              "total_pred": 1348,
+              "total_gold": 1021,
+              "sum_iou_credit": 890.9418,
+              "net_iou_credit": 526.9418,
+              "net_credit_per_gold": 0.5161,
+              "soft_iou_P": 66.09,
+              "soft_iou_R": 87.26,
+              "soft_iou_F1": 75.22
+            },
+            "iou70_gt": 828,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 652,
+              "neutral_inert": 778,
+              "regressions_hurt": 6
+            }
+          },
+          "cal_2pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 59.46,
+                "R": 75.42,
+                "F1": 66.49,
+                "covered_gold": 770,
+                "total_gold": 1021,
+                "total_pred": 1295
+              },
+              "partial_muc7": {
+                "P": 73.13,
+                "R": 92.75,
+                "F1": 81.78,
+                "covered_gold": 947,
+                "total_gold": 1021,
+                "total_pred": 1295
+              },
+              "candidate_mention": {
+                "P": 74.59,
+                "R": 94.12,
+                "F1": 83.23,
+                "covered_gold": 961,
+                "total_gold": 1021,
+                "total_pred": 1295
+              },
+              "boundary_mention": {
+                "P": 76.91,
+                "R": 96.57,
+                "F1": 85.63,
+                "covered_gold": 986,
+                "total_gold": 1021,
+                "total_pred": 1295
+              },
+              "neutral_mention": {
+                "P": 74.5,
+                "R": 94.12,
+                "F1": 83.17,
+                "tp": 961,
+                "fp": 329,
+                "neutral": 22,
+                "covered_gold": 961,
+                "total_gold": 1021,
+                "total_pred": 1295
+              }
+            },
+            "iou_credit": {
+              "n_exact": 788,
+              "n_partial": 186,
+              "n_pure_fp": 321,
+              "total_pred": 1295,
+              "total_gold": 1021,
+              "sum_iou_credit": 881.8519,
+              "net_iou_credit": 560.8519,
+              "net_credit_per_gold": 0.5493,
+              "soft_iou_P": 68.1,
+              "soft_iou_R": 86.37,
+              "soft_iou_F1": 76.15
+            },
+            "iou70_gt": 820,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 697,
+              "neutral_inert": 770,
+              "regressions_hurt": 14
+            }
+          },
+          "cal_5pct": {
+            "ner_5way": {
+              "strict_exact": {
+                "P": 61.55,
+                "R": 73.85,
+                "F1": 67.14,
+                "covered_gold": 754,
+                "total_gold": 1021,
+                "total_pred": 1225
+              },
+              "partial_muc7": {
+                "P": 75.59,
+                "R": 90.7,
+                "F1": 82.46,
+                "covered_gold": 926,
+                "total_gold": 1021,
+                "total_pred": 1225
+              },
+              "candidate_mention": {
+                "P": 76.9,
+                "R": 92.16,
+                "F1": 83.84,
+                "covered_gold": 941,
+                "total_gold": 1021,
+                "total_pred": 1225
+              },
+              "boundary_mention": {
+                "P": 79.27,
+                "R": 94.52,
+                "F1": 86.22,
+                "covered_gold": 965,
+                "total_gold": 1021,
+                "total_pred": 1225
+              },
+              "neutral_mention": {
+                "P": 76.88,
+                "R": 92.16,
+                "F1": 83.83,
+                "tp": 941,
+                "fp": 283,
+                "neutral": 19,
+                "covered_gold": 941,
+                "total_gold": 1021,
+                "total_pred": 1225
+              }
+            },
+            "iou_credit": {
+              "n_exact": 771,
+              "n_partial": 181,
+              "n_pure_fp": 273,
+              "total_pred": 1225,
+              "total_gold": 1021,
+              "sum_iou_credit": 863.1579,
+              "net_iou_credit": 590.1579,
+              "net_credit_per_gold": 0.578,
+              "soft_iou_P": 70.46,
+              "soft_iou_R": 84.54,
+              "soft_iou_F1": 76.86
+            },
+            "iou70_gt": 803,
+            "tripartite_vs_nms": {
+              "true_causal_wins": 751,
+              "neutral_inert": 754,
+              "regressions_hurt": 30
+            }
+          }
+        }
+      }
+    }
+  }
+}

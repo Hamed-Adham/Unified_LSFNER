@@ -1,0 +1,457 @@
+{
+  "schema_version": "2.7",
+  "source_design": "Decision Model/lsf_decision_model_design.html",
+  "ontology_source": "Decision Model/LSFO.tar.gz",
+  "guidelines_source": "docs/LSF_Annotation_Guidelines.md",
+  "guidebook_source": "Decision Model/dynamicGuidebook.json",
+  "train_residual_source": "data/reviewed_balanced_400.json (train split only, 240 abstracts)",
+  "global_gates": {
+    "gate1_exclusions": [
+      "Unhyphenated substring inside a non-LSF word (e.g., 'asthma' in 'asthmatic') -> NOT an LSF.",
+      "Standalone adjective without an LSF noun head (e.g., 'nutritional', 'occupational', 'educational') -> NOT an LSF (NOTE: 'socioeconomic' denoting SES conditions/variation/outcomes IS a valid Socioeconomic_factors mention).",
+      "Involuntary biological stages ('pregnancy', 'menopause', 'puberty') -> NOT an LSF.",
+      "Demographics and nationalities ('age group', 'gender', 'race', 'French') -> NOT an LSF.",
+      "Bare 'beliefs' without 'religious' -> NOT an LSF (keep only 'religious beliefs').",
+      "Generic noun 'carcinogen' -> NOT an LSF (keep only specific named carcinogens with exposure).",
+      "Linnean Latin species names (e.g., 'Citrus sinensis') -> NOT an LSF (keep common food names like 'orange').",
+      "Endogenous internal biomarkers/metabolites and clinical serum/plasma/blood nutrient levels or deficiency states (e.g., 'fasting glucose', 'HDL-cholesterol', 'serum 25-OH', 'serum folate', 'vitamin D levels', 'vitamin D deficiency') -> NOT an LSF (keep exogenous/ingested nutrients and supplements).",
+      "Clinical medical/pharmacological treatments, Rx drugs, and surgeries -> NOT an LSF (EXCEPT psychotherapy/CBT and cosmetic/orthodontic care).",
+      "Healthcare personnel titles (e.g., 'therapist', 'dietitian', 'physician') -> NOT an LSF.",
+      "Agency/modifier abbreviations where LSF words merely modify an institution (e.g., 'FDA') -> NOT an LSF.",
+      "Participant/role/user labels (e.g., 'smokers', 'drinkers', 'non-smokers', 'patients', 'workers', 'students') -> NOT an LSF.",
+      "Bare generic domain, macro-economic, administrative, metadata nouns, measurement scales/titles, or bare scalar adjectives and unanchored generic metric phrases lacking an LSF domain noun (e.g., 'environment', 'eat', 'titles', 'gross domestic product', 'questionnaire/survey', 'poor', 'low quality', 'insufficient duration') -> NOT an LSF."
+    ],
+    "gate2_boundaries": [
+      "Left-Longest Match (Gate 2.1): If a span is nested inside a longer genuine LSF phrase in the same sentence (e.g., 'apple' inside 'organic apple consumption', 'sleep quality' inside 'sleep quality score', 'smoking' inside 'smoking cessation'), the clipped sub-span is NOT the canonical boundary.",
+      "Composite Non-LSF Separation (Gate 2.2): Composites whose head noun is a disease/disorder, industry, animal tissue, study venue, or measurement instrument (e.g., 'substance abuse disorder', 'tobacco industry', 'chicken embryo', 'dietary questionnaire') are NOT standalone normal LSF mentions.",
+      "Atomic LSF Core vs Unlexicalized Wrappers (Gate 2.2B): An already complete atomic LSF (e.g., 'sleep quality', 'sleep duration', 'smoking', 'cigarette smoking', 'breast-feeding', 'school', 'urban') is COMPLETE_LSF on its own when an outer phrase merely attaches a qualitative/severity adjective ('poor', 'perceived', 'active', 'sufficient', 'average', 'manual'), a leading verb ('attended', 'play'), or a generic wrapper ('settings', 'durations', 'per day') not defined as a canonical index/status in guidelines. Flag such outer wrappers as OVEREXTENDED_COMPOSITE rather than dropping the inner core as CLIPPED_SUBSPAN.",
+      "Hyphenated Compounds (Gate 2.3): LSF segment inside a hyphenated compound (e.g., 'sleep' in 'sleep-related') is valid.",
+      "Multi-Entity Coordination Rejection (Gate 2.4): Do NOT merge two separate LSF entities joined by 'and', 'or', 'with', or commas into one super-span (e.g., 'smoking and physical inactivity', 'coffee, tea, and milk' -> annotate each entity separately). Only single-head modifier coordinations sharing one governing head or exposure/intake preposition (e.g., 'fruit and vegetable consumption', 'occupational exposure to dust or noise', 'sleep duration and quality') form one span."
+    ],
+    "gate3_context_and_action": [
+      "Physical_activities and Non_physical_leisure_time_activities require an active or implied human behavior (bare 'internet', 'computer', 'soccer club', or 'Twitter' cited merely as a data source -> NOT an LSF).",
+      "Environmental_exposures require human exposure (bare unexposed chemical or ambient index without human exposure -> NOT an LSF)."
+    ],
+    "gate5_overrides_and_lexicon": [
+      "Alcohol and alcoholic beverages (e.g., 'red wine', 'beer') -> Substance_use (NOT Nutrition).",
+      "Passive/secondhand tobacco smoke (ETS) -> Substance_use (NOT Environmental_exposures).",
+      "Travelling lifestyle -> Non_physical_leisure_time_activities (NOT Physical_activities).",
+      "Physical exertion on the job (e.g., manual labor, non-sedentary occupations) -> Physical_activities (NOT Socioeconomic_factors).",
+      "Hazardous shift schedules or long working hours -> Environmental_exposures (NOT Socioeconomic_factors).",
+      "'work' functioning as a verb -> NOT an LSF.",
+      "'therapy' -> Mental_health_practices ONLY if abstract confirms psychotherapy; medical/drug therapy -> NOT an LSF.",
+      "Singular 'relationship' in analytical comparisons ('in relationship with') -> NOT an LSF."
+    ]
+  },
+  "label_order_10": [
+    "Non-LSF",
+    "Personal_care_products_and_cosmetic_procedures",
+    "Substance_use",
+    "Environmental_exposures",
+    "Mental_health_practices",
+    "Non_physical_leisure_time_activities",
+    "Nutrition",
+    "Physical_activities",
+    "Sleep",
+    "Socioeconomic_factors"
+  ],
+  "cards": {
+    "Personal_care_products_and_cosmetic_procedures": {
+      "id": "Personal_care_products_and_cosmetic_procedures",
+      "lsfo_id": "OBO:LFID_0000002",
+      "name": "Personal care & cosmetics",
+      "definition": "Personal hygiene routines, use of cosmetic or household cleaning products, and non-medical appearance or orthodontic procedures.",
+      "includes": "oral and dental hygiene routines; preventive dental hygiene agents and topical oral care (e.g., preventive fluoride agents, chlorhexidine mouthrinse, dental flossing, toothbrushes); handwashing and bathing habits; everyday skin, hair, and sun-care grooming; personal protective hygiene gear; orthodontic care",
+      "excludes": "[Not an LSF]: non-cosmetic clinical/reconstructive surgeries, medical treatments, dental disease diagnoses (e.g., dental caries), restorative dental implants/prosthetics, and hygiene education/survey questionnaire titles; [Other categories]: toxic/chemical exposure framing -> Environmental exposures; food hygiene -> Nutrition",
+      "tree": [
+        "personal care products and cosmetic procedures",
+        " ├ cosmetic and cleaning products (cleaning products, personal-care products)",
+        " ├ hygiene (good hygiene, low hygiene, oral health, sanitary condition)",
+        " └ surgery and interventions (circumcision, cosmetic sclerotherapy, cosmetic surgery, dental interventions, facial injection, injectable fillers)"
+      ],
+      "positives": [
+        "shower daily",
+        "oral hygiene care",
+        "orthodontic treatment"
+      ],
+      "near_misses": [
+        {
+          "span": "personal exposure to hair dyes",
+          "correct_target": "Environmental_exposures",
+          "reason": "framed as chemical/environmental exposure rather than cosmetic routine (DG-0006)"
+        },
+        {
+          "span": "abdominoplasty",
+          "correct_target": "NOT_LSF",
+          "reason": "reconstructive/clinical surgery rather than routine lifestyle cosmetic care (DG-0065)"
+        }
+      ]
+    },
+    "Substance_use": {
+      "id": "Substance_use",
+      "lsfo_id": "OBO:LFID_0000004",
+      "name": "Substance use",
+      "definition": "Active or passive consumption of tobacco, alcohol, vaping products, or illicit and recreational psychoactive drugs.",
+      "includes": "specific illicit and recreational drugs; passive/secondhand tobacco smoke (ETS); substance dependence and addiction; consumption status, intensity, and cessation metrics; specific alcoholic beverages",
+      "excludes": "[Not an LSF]: prescribed clinical or psychiatric pharmaceuticals, demographic user/person labels (e.g., 'smokers', 'drinkers'), clinical disorder composites (e.g., 'substance abuse disorder'), and disease-subtype modifiers; [Other categories]: non-tobacco smoke or air pollution -> Environmental exposures",
+      "tree": [
+        "substance use",
+        " ├ drug use (designer drug use, drug use cessation, duration of drug use, frequency of drug use, illicit drug use, intensity of drug use, patterns of drug use, performance-enhancing drug use, psychoactive substance use, recreational drug use)",
+        " ├ tobacco use (smokeless tobacco, smoking tobacco)",
+        " ├ vaping",
+        " └ Alcohol use (alcohol consumption, alcoholic beverages, binge drinking)"
+      ],
+      "positives": [
+        "cigarette smoking",
+        "pack-years of smoking",
+        "heavy drinking"
+      ],
+      "near_misses": [
+        {
+          "span": "sleeping medication",
+          "correct_target": "NOT_LSF",
+          "reason": "prescribed clinical pharmaceutical treatment, not recreational substance use (DG-0051)"
+        },
+        {
+          "span": "tobacco industry",
+          "correct_target": "NOT_LSF",
+          "reason": "industry composite; 'tobacco' here is out of lifestyle context"
+        }
+      ]
+    },
+    "Environmental_exposures": {
+      "id": "Environmental_exposures",
+      "lsfo_id": "OBO:LFID_0000005",
+      "name": "Environmental exposures",
+      "definition": "Human exposure to external chemical, physical, residential, occupational, or food-chain pollutants and environmental hazards.",
+      "includes": "ambient air pollutants and gases (e.g., particulate matter, air pollution); agricultural and industrial chemical contaminants (e.g., pesticides, heavy metals); biological and indoor allergens or combustion; light, UV, and outdoor climate exposures; ionizing, UV, solar, or past medical/mantle radiation evaluated as a carcinogenic or complication risk exposure",
+      "excludes": "[Not an LSF]: ambient/unexposed chemical terms lacking human exposure (e.g., bare 'acrylamide'), active clinical radiotherapy treatment protocols (e.g., radiation therapy, radiotherapy as cancer therapy), clinical infections/allergies or physiological stress without external hazard framing, public policy/alert systems, ambient indices without human exposure, and generic unspecific terms like 'carcinogen'; [Other categories]: passive/secondhand tobacco smoke (ETS) -> Substance use",
+      "tree": [
+        "environmental exposures",
+        " ├ exposure protection (fume extractor, personal protective equipment, protection from exposure to sunlight, ventilation)",
+        " ├ exposure to chemical (exposure to xenobiotics)",
+        " ├ exposure to chronic stress",
+        " ├ exposure to dust (occupational exposure to dust)",
+        " ├ exposure to fuel (exposure to biomass fuel, exposure to cooking fuel, exposure to diesel, exposure to exhaust fume, exposure to jet fuel, exposure to petroleum oil, exposure to wood smoke)",
+        " ├ exposure to heat",
+        " ├ exposure to occupational hazard (exposure to ergonomic risk, occupational exposure to dust, occupational exposure to noise, occupational exposure to radiation, occupational exposure to toxic agent, occupational exposure to vibration)",
+        " ├ exposure to radiation (exposure to ionizing radiation, exposure to non-ionizing radiation, exposure to radiation by intensity, exposure to space radiation, occupational exposure to radiation)",
+        " ├ exposure to relative humidity",
+        " ├ exposure to sewage",
+        " ├ exposure to vibration (occupational exposure to vibration)",
+        " ├ exposures related to the place of residence (distance from electric cables, exposure to electromagnetic field, exposure to environmental condition, geographical position, smoke-free environment)",
+        " └ food chain contamination (expose to plasticizer, exposure to dioxin, exposure to mycotoxin, exposure to ricin, exposure to trace metal, food handling practice)"
+      ],
+      "positives": [
+        "PM2.5 exposure",
+        "occupational noise",
+        "acrylamide exposure"
+      ],
+      "near_misses": [
+        {
+          "span": "passive smoking",
+          "correct_target": "Substance_use",
+          "reason": "ambient/secondhand tobacco smoke is classified under Substance use (DG-0001)"
+        },
+        {
+          "span": "carcinogen",
+          "correct_target": "NOT_LSF",
+          "reason": "generic word 'carcinogen' is explicitly excluded by guidelines; only specific carcinogens with exposure count (DG-0021)"
+        }
+      ]
+    },
+    "Mental_health_practices": {
+      "id": "Mental_health_practices",
+      "lsfo_id": "OBO:LFID_0002038",
+      "name": "Mental health practices",
+      "definition": "Intentional psychological, contemplative, or counseling behaviors practiced to maintain or improve emotional and mental well-being.",
+      "includes": "standard psychotherapy abbreviations (e.g., CBT, DBT); compound '-assisted therapy' modalities; structured mindfulness-based programs",
+      "excludes": "[Not an LSF]: pharmacological or medical therapies, generic standalone 'therapy' unless abstract confirms psychotherapy, psychiatric/neurological diagnoses and cognitive screening scales, standalone psychoactive drug names without '-assisted therapy', standalone adjectives, clinical curricula, and healthcare personnel titles ('therapist'); [Other categories]: physical yoga workouts -> Physical activities; casual music listening -> Non-physical leisure",
+      "tree": [
+        "mental health practices",
+        " ├ hypnosis",
+        " ├ meditation (awareness of the breath meditation, body scan meditation, focused attention meditation, loving-kindness meditation, mindfulness meditation, progressive relaxation meditation, transcendental meditation, yoga meditation, zen meditation)",
+        " ├ mental health counselling (addiction counseling, adolescent counseling, career counseling, chatbot-led mental health counseling, child counselling, couples counseling, life coaching, student counseling)",
+        " ├ music therapy",
+        " └ psychotherapy (MDMA-assisted therapy, body-centered therapy, cognitive-behavior therapy, dialectical behavioural therapy, family therapy, group therapy, humanistic therapy, hypnobehavioural therapy, integrative therapy, interpersonal therapy, motivational enhancement therapy, psychoanalysis, psychodynamic therapy, supportive therapy)"
+      ],
+      "positives": [
+        "CBT therapy",
+        "MBSR",
+        "talk therapy"
+      ],
+      "near_misses": [
+        {
+          "span": "chemotherapy",
+          "correct_target": "NOT_LSF",
+          "reason": "medical/pharmacological therapy is excluded; only psychotherapy counts"
+        },
+        {
+          "span": "therapist",
+          "correct_target": "NOT_LSF",
+          "reason": "standalone healthcare personnel titles are excluded by guidelines"
+        }
+      ]
+    },
+    "Non_physical_leisure_time_activities": {
+      "id": "Non_physical_leisure_time_activities",
+      "lsfo_id": "OBO:LFID_0000008",
+      "name": "Non-physical leisure",
+      "definition": "Discretionary sedentary hobbies, screen use, and recreational pastimes done in free time without significant bodily exertion.",
+      "includes": "social media and internet usage (when active use is implied); habitual travelling lifestyle; screen and television viewing duration; low-exertion outdoor recreation",
+      "excludes": "[Not an LSF]: physical venues or bare media/hardware without usage behavior (e.g., bare 'internet', 'computer', or 'Twitter' cited only as a data source), participant/person labels, and utilitarian daily transit or non-discretionary work/school screen use; [Other categories]: sports and physical exercise -> Physical activities; meditation or music therapy -> Mental health practices",
+      "tree": [
+        "non physical leisure time activities",
+        " ├ electronic devices use (computer use, mobile phone use, screen time, sitting at the computer, video games, watching TV, watching movies, watching series online)",
+        " ├ gambling and betting (casino gambling, horse racing betting, online gambling, playing cards, sports betting)",
+        " ├ listening to music (attending concert)",
+        " ├ painting",
+        " ├ pet ownership (bird ownership, cat ownership, dog ownership)",
+        " ├ play time",
+        " ├ playing board game",
+        " ├ playing music",
+        " ├ reading book",
+        " ├ recreational painting",
+        " ├ social life (chatting, going out, social activities)",
+        " ├ staying indoors",
+        " └ visiting art gallery"
+      ],
+      "positives": [
+        "internet use",
+        "social media browsing",
+        "leisure reading"
+      ],
+      "near_misses": [
+        {
+          "span": "driving",
+          "correct_target": "NOT_LSF",
+          "reason": "utilitarian daily transit is not a discretionary leisure activity (DG-0053)"
+        },
+        {
+          "span": "Twitter (as data source)",
+          "correct_target": "NOT_LSF",
+          "reason": "social media mentioned only as a corpus/data source without usage or health impact is out of context"
+        }
+      ]
+    },
+    "Nutrition": {
+      "id": "Nutrition",
+      "lsfo_id": "OBO:LFID_0000003",
+      "name": "Nutrition",
+      "definition": "Foods, beverages, dietary habits, food preparation, and exogenous ingested macronutrients, micronutrients, or supplements.",
+      "includes": "standardized dietary quality scores, indices, and their abbreviations (e.g., diet quality index, healthy eating index, dietary diversity score); bioactive compounds, probiotics, and dietary supplements; specific common foods, oils, and spices; eating routines, dieting patterns, and infant feeding; caloric intake ('energy content') and exogenous nutrient metrics",
+      "excludes": "[Not an LSF]: endogenous metabolized biomarkers and clinical blood/serum nutrient level measurements or clinical deficiency status (e.g., HDL-cholesterol, fasting glucose, serum 25-OH, serum folate, vitamin D levels, vitamin D deficiency), clinical nutrient/allergy immunotherapies and prescribed medical diets, dietary survey/questionnaire instruments, Linnean Latin species names (e.g., 'Citrus sinensis'), and standalone adjectives (e.g., 'nutritional', 'dietary'); [Other categories]: alcohol and alcoholic beverages (e.g., 'red wine') -> Substance use",
+      "tree": [
+        "nutrition",
+        " ├ dietary habits (diet, eating behavior, fluid intake, fruit and vegetable consumption, meal frequency, meal planning, seafood consumption, sugar consumption)",
+        " ├ food groups (animal and vegetable fats and oils and primary derivatives thereof, coffee, cocoa, tea and infusions, composite dishes, eggs and egg products, fish, seafood, amphibians, reptiles and invertebrates, food products for young population, fruit and fruit products, fruit and vegetable juices and nectars (including concentrates), grains and grain-based products, legumes, nuts, oilseeds and spices, major isolated ingredients, additives, flavours, baking and processing aids, meat and meat products, milk and dairy products, other ingredients/food groups, products for non-standard diets, food imitates and food supplements, seasoning, sauces and condiments, starchy roots or tubers and products thereof, sugar plants, sugar and similar, confectionery and water-based sweet desserts, vegetables and vegetable products, water and water-based beverages)",
+        " ├ food processing and preparation (cooking method, food additive, food packaging, processed food, thermal processing of food)",
+        " ├ macronutrient (dietary carbohydrate, dietary fat, dietary fiber, dietary protein, energy)",
+        " ├ micronutrient (dietary mineral, phytochemical, vitamin)",
+        " ├ nutrition by amount (adequate nutrition, malnutrition, overnutrition)",
+        " └ nutrition by specific groups (athlete nutrition, geriatric nutrition, maternal nutrition, pediatric nutrition)"
+      ],
+      "positives": [
+        "sugar intake",
+        "Vitamin D supplements",
+        "Mediterranean diet"
+      ],
+      "near_misses": [
+        {
+          "span": "red wine",
+          "correct_target": "Substance_use",
+          "reason": "alcoholic beverages are classified under Substance use in guidelines despite LSFO listing under nutrition"
+        },
+        {
+          "span": "fasting glucose",
+          "correct_target": "NOT_LSF",
+          "reason": "endogenous metabolized biomarker, not exogenous dietary intake"
+        }
+      ]
+    },
+    "Physical_activities": {
+      "id": "Physical_activities",
+      "lsfo_id": "OBO:LFID_0000011",
+      "name": "Physical activities",
+      "definition": "Bodily movement, structured exercise, sports, and physically active leisure, occupational, household, or transport routines.",
+      "includes": "sedentary behavior and physical inactivity; named sports, dance, and movement disciplines (e.g., swimming, diving, running, walking); active commuting; occupational physical-load levels; standard PA abbreviations (e.g., LTPA, MVPA)",
+      "excludes": "[Not an LSF]: participant/athlete person labels, school curriculum subjects, organized sporting events/clubs, clinical rehabilitation protocols, and bare inflected verbs without an activity phrase; [Other categories]: sedentary free-time hobbies -> Non-physical leisure; meditation -> Mental health practices",
+      "tree": [
+        "physical activities",
+        " ├ exercise by duration",
+        " ├ exercise by frequency (daily exercise, exercise irregularly, exercise regularly, lack of physical exercise)",
+        " ├ exercise by intensity (high-intensity exercise, lack of physical exercise, low-intensity exercise, moderate-intensity exercise)",
+        " ├ exercise by type (aerobic exercise, anaerobic exercise, competitive sport, eccentric exercise, extreme sport, isometric exercise, plyometric exercise, relaxation exercise, resistance exercise, youth sport)",
+        " ├ extra-curricular activity",
+        " ├ household activity (cleaning the bathroom, cooking, doing laundry, dusting, grocery shopping, mop the floor, mowing the lawn, sweeping, vacuum cleaning, washing dish)",
+        " ├ leisure time physical activity (group physical activity, individual physical activity, massage)",
+        " ├ occupational activity (athletic endeavors, manual labour, performing arts)",
+        " └ outdoor activity (transportation related activity)"
+      ],
+      "positives": [
+        "brisk walking",
+        "resistance training",
+        "household chores"
+      ],
+      "near_misses": [
+        {
+          "span": "travelling lifestyle",
+          "correct_target": "Non_physical_leisure_time_activities",
+          "reason": "habitual travel/nomadic lifestyle belongs to Non-physical leisure in guidelines (DG-0002)"
+        },
+        {
+          "span": "endurance competitions",
+          "correct_target": "NOT_LSF",
+          "reason": "organized sporting events/tournaments without an individual behavioral action are excluded (DG-0004)"
+        }
+      ]
+    },
+    "Sleep": {
+      "id": "Sleep",
+      "lsfo_id": "OBO:LFID_0000013",
+      "name": "Sleep",
+      "definition": "Sleep duration, quality, architecture stages, habits, sleeping conditions, disturbances, and standardized sleep assessment scores.",
+      "includes": "standardized sleep assessment scores and metrics (e.g., PSQI, sleep quality score); sleep-wake states and transitions; insomnia and sleep disturbances; hyphenated sleep compounds (e.g., 'sleep-related')",
+      "excludes": "[Not an LSF]: clinical sleep devices (e.g., CPAP), prescribed sleep/circadian pharmaceuticals, involuntary clinical sleep symptoms or disorders, and molecular/physiological sleep mechanisms (e.g., sleep homeostasis)",
+      "tree": [
+        "sleep",
+        " ├ sleep quality (disrupted sleep, dream, sleep intensity)",
+        " ├ sleep stage (NREM sleep, REM sleep)",
+        " ├ sleeping conditions (artificial light at night, sleeping location, sleeping position, sleeping with)",
+        " └ sleeping habits (amount of sleep, irregular sleep, sleep hygiene, sleep latency, sleep need, sleep pattern, sleep timing, sleeping with, take a nap)"
+      ],
+      "positives": [
+        "sleep duration",
+        "nocturnal awakenings",
+        "sleep quality"
+      ],
+      "near_misses": [
+        {
+          "span": "sleeping medication",
+          "correct_target": "NOT_LSF",
+          "reason": "clinical pharmaceutical treatment is excluded (DG-0051)"
+        },
+        {
+          "span": "EDS",
+          "correct_target": "NOT_LSF",
+          "reason": "excessive daytime sleepiness is an involuntary clinical symptom, not a sleep lifestyle factor (DG-0005)"
+        }
+      ]
+    },
+    "Socioeconomic_factors": {
+      "id": "Socioeconomic_factors",
+      "lsfo_id": "OBO:LFID_0000014",
+      "name": "Socioeconomic factors",
+      "definition": "Social, economic, educational, occupational, residential, religious, and interpersonal conditions shaping an individual's lifestyle.",
+      "includes": "marital and family structure; interpersonal abuse, violence, and bullying/toxicity; work schedules, job strain, and occupational class; household sanitation, water access, and public-health measures; literacy, health insurance, SES, and geographical/occupational attributes",
+      "excludes": "[Not an LSF]: demographics (age, gender, race, nationalities), worker/student person labels, physical institutional or recruitment venues, biological stages (pregnancy, menopause, puberty), standalone adjectives (e.g., 'occupational', 'educational'; NOT 'socioeconomic' when denoting SES status/conditions), verb 'work', bare 'beliefs' without 'religious', singular 'relationship' in comparisons ('in relationship with'), and survey/scale titles; [Other categories]: physical exertion on the job -> Physical activities; workplace hazard or hazardous shift/long-work-hours exposure -> Environmental exposures",
+      "tree": [
+        "socioeconomic factors",
+        " ├ economic factors (income, wealth)",
+        " ├ education (college drop-out, education level, parent education, school drop-out, school system, special education)",
+        " ├ history of imprisonment",
+        " ├ labor exploitation (migrant worker exploitation, modern slavery, sweatshops)",
+        " ├ occupational factors (employment status, occupation types, work conditions)",
+        " ├ religious participation (non-religious, religious activity, religious community, religious denomination, religious orientation, religious practice, religious tradition)",
+        " ├ residing location (developed country, developing country, housing condition, living abroad, rural area, urban area, village)",
+        " └ socioeconomic status (economic inequality, make ends meet, minimum-wage, social inequality, social status, socially disadvantaged)"
+      ],
+      "positives": [
+        "household income",
+        "rural residence",
+        "religious beliefs"
+      ],
+      "near_misses": [
+        {
+          "span": "mixed or non-sedentary occupations",
+          "correct_target": "Physical_activities",
+          "reason": "focuses on physical exertion level on the job rather than socioeconomic/employment status (calib error)"
+        },
+        {
+          "span": "junior high schools",
+          "correct_target": "NOT_LSF",
+          "reason": "physical study recruitment venue rather than an individual's education level (DG-0047)"
+        }
+      ]
+    }
+  },
+  "pairwise_contrasts": [
+    {
+      "pair": [
+        "Substance_use",
+        "Environmental_exposures"
+      ],
+      "note": "Passive/secondhand tobacco smoke (ETS) belongs to Substance_use; non-tobacco smoke, exhaust fumes, diesel, air pollution, and workplace chemical hazards belong to Environmental_exposures."
+    },
+    {
+      "pair": [
+        "Substance_use",
+        "Nutrition"
+      ],
+      "note": "Alcohol and alcoholic beverages belong to Substance_use (not Nutrition, overriding LSFO). Non-alcoholic foods, coffee/tea, water, and nutrients belong to Nutrition."
+    },
+    {
+      "pair": [
+        "Physical_activities",
+        "Non_physical_leisure_time_activities"
+      ],
+      "note": "Activities with bodily exertion (sports, exercise, manual labor, chores) belong to Physical_activities. Sedentary free-time hobbies (reading, screen time, gaming, travelling lifestyle) belong to Non_physical_leisure_time_activities."
+    },
+    {
+      "pair": [
+        "Physical_activities",
+        "Mental_health_practices"
+      ],
+      "note": "Physical exercise/yoga workouts belong to Physical_activities; meditation, mindfulness, and psychotherapy belong to Mental_health_practices."
+    },
+    {
+      "pair": [
+        "Physical_activities",
+        "Socioeconomic_factors"
+      ],
+      "note": "Physical exertion on the job (manual labor, non-sedentary occupations) belongs to Physical_activities; employment status, income, and general job/occupation class belong to Socioeconomic_factors."
+    },
+    {
+      "pair": [
+        "Non_physical_leisure_time_activities",
+        "Socioeconomic_factors"
+      ],
+      "note": "Voluntary leisure pastimes and travelling lifestyle belong to Non_physical_leisure_time_activities; social support, interpersonal relationships/bullying, education, and economic status belong to Socioeconomic_factors."
+    },
+    {
+      "pair": [
+        "Personal_care_products_and_cosmetic_procedures",
+        "Environmental_exposures"
+      ],
+      "note": "Routine personal hygiene and cosmetic/cleaning product use belong to Personal_care_products_and_cosmetic_procedures; toxic/chemical exposure framing (e.g. 'personal exposure to hair dyes', pesticide/solvent exposure) belongs to Environmental_exposures."
+    },
+    {
+      "pair": [
+        "Personal_care_products_and_cosmetic_procedures",
+        "Nutrition"
+      ],
+      "note": "Personal/oral hygiene and cosmetic procedures belong to Personal_care_products_and_cosmetic_procedures; food handling/food hygiene and dietary intake belong to Nutrition."
+    },
+    {
+      "pair": [
+        "Nutrition",
+        "Environmental_exposures"
+      ],
+      "note": "Food items, nutrients, and dietary cooking habits belong to Nutrition; food-chain chemical contaminants (dioxins, mycotoxins, trace metals) and cooking-fuel/smoke exposure belong to Environmental_exposures."
+    },
+    {
+      "pair": [
+        "Mental_health_practices",
+        "Non_physical_leisure_time_activities"
+      ],
+      "note": "Structured therapeutic or contemplative practices (psychotherapy, meditation, music therapy) belong to Mental_health_practices; casual hobbies (listening to music, reading) belong to Non_physical_leisure_time_activities."
+    },
+    {
+      "pair": [
+        "Socioeconomic_factors",
+        "Environmental_exposures"
+      ],
+      "note": "Employment status, income, education, and general occupation class belong to Socioeconomic_factors; workplace hazard exposures (noise, dust, radiation, toxic agents, hazardous shift/workload exposures) belong to Environmental_exposures."
+    }
+  ]
+}
